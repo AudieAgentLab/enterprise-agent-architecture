@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">持久化执行与故障恢复</title><desc id="desc">检查点保存执行进度，操作账本记录每次派发及其确认状态。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#FFC677" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">持久化执行与故障恢复</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">检查点保存执行进度，操作账本记录每次派发及其确认状态。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M5 5H30V15M5 5V34H30V28M11 13H21M11 20H17M18 23L23 28L36 15" fill="none" stroke="#FFC677" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#FFC677" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">3.1  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="315" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 292L115 318" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="315" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">执行标识与关联范围</text>
+<text x="575.5" y="314" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">调用身份</text>
+<text x="1728" y="314" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">恢复依赖持久化标识，文本相似度无法确认操作标识</text>
+<rect x="70" y="348" width="1660" height="172" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="394" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">协议层标识</text>
+<text x="99" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">原始响应标识 + 工具调用编号</text>
+<text x="99" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">将工具回执与调用声明配对</text>
+<path d="M623.3333333333334 371L623.3333333333334 497" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="394" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">操作标识</text>
+<text x="652.3333333333334" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">授权主体 + 原操作的持久化标识</text>
+<text x="652.3333333333334" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">识别同一操作的重复派发</text>
+<path d="M1176.6666666666667 371L1176.6666666666667 497" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="394" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">执行层标识</text>
+<text x="1205.6666666666667" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">执行尝试 + 工作区 + 命令 / PID</text>
+<text x="1205.6666666666667" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">定位派发记录和待续接进程</text>
+<text x="70" y="580" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 557L115 583" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="580" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">外部写入完成后的回执丢失</text>
+<text x="546" y="579" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">回执丢失</text>
+<text x="1728" y="579" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">时序示例   /   仅在接收端支持时查询原操作</text>
+<rect x="70" y="615" width="1660" height="578" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="125" y="642" width="284" height="50" rx="8" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="267" y="674.82" font-size="23" fill="#78B7FF" font-weight="600" text-anchor="middle">任务执行器</text>
+<path d="M267 693L267 1155" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="542" y="642" width="284" height="50" rx="8" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="684" y="674.82" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="middle">检查点与账本</text>
+<path d="M684 693L684 1155" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="967" y="642" width="284" height="50" rx="8" fill="#272549" stroke="none" stroke-width="1"/>
+<text x="1109" y="674.82" font-size="23" fill="#B39BFF" font-weight="600" text-anchor="middle">工具适配器</text>
+<path d="M1109 693L1109 1155" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="1389" y="642" width="284" height="50" rx="8" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="1531" y="674.82" font-size="23" fill="#FFC677" font-weight="600" text-anchor="middle">外部执行端</text>
+<path d="M1531 693L1531 1155" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M267 752L684 752" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="475.5" y="740" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">登记原操作和待确认状态</text>
+<circle cx="267" cy="752" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M684 799L267 799" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<text x="475.5" y="787" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">持久化确认</text>
+<circle cx="684" cy="799" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M267 845L1109 845" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="688" y="833" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">按原操作身份派发</text>
+<circle cx="267" cy="845" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M1109 891L1531 891" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1320" y="879" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">执行一次写入</text>
+<circle cx="1109" cy="891" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<circle cx="1531" cy="910" r="6" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<text x="1547" y="919" font-size="21" fill="#53E8DA" font-weight="400" text-anchor="start">已提交</text>
+<path d="M1531 944L1273 944" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<path d="M1261 933l22 22M1283 933l-22 22" fill="none" stroke="#FFC677" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1400" y="932" font-size="20" fill="#FFC677" font-weight="400" text-anchor="middle">响应丢失</text>
+<path d="M1109 988L267 988" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<text x="688" y="976" font-size="22" fill="#FFC677" font-weight="500" text-anchor="middle">传输故障，写入结果未确认</text>
+<circle cx="1109" cy="988" r="4" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M267 1031L684 1031" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)"/>
+<text x="475.5" y="1019" font-size="22" fill="#FFC677" font-weight="500" text-anchor="middle">保留 UNKNOWN</text>
+<circle cx="267" cy="1031" r="4" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M267 1083L1531 1083" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="899" y="1071" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">按原操作标识查询结果，调用编号变化不触发重复写入</text>
+<circle cx="267" cy="1083" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M1531 1139L267 1139" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<text x="899" y="1127" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">已确认终态时保存回执，未确认时保留未知状态</text>
+<circle cx="1531" cy="1139" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<text x="70" y="1261" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1238L115 1264" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1261" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">执行状态与恢复策略</text>
+<text x="449.5" y="1260" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">恢复策略</text>
+<text x="1728" y="1260" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">命令状态与外部业务结果分别认定</text>
+<rect x="70" y="1296" width="1660" height="370" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1297" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1335" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">已掌握的事实</text>
+<text x="92" y="1395" font-size="22" fill="#78B7FF" font-weight="600" text-anchor="start">明确未派发</text>
+<path d="M92 1418L1708 1418" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1457" font-size="22" fill="#FFC677" font-weight="600" text-anchor="start">提交中或结果未知</text>
+<path d="M92 1480L1708 1480" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1519" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">原进程可定位</text>
+<path d="M92 1542L1708 1542" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1581" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">已知成功或明确拒绝</text>
+<path d="M92 1604L1708 1604" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1643" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">用户发出停止信号</text>
+<path d="M439 1306L439 1650" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="461" y="1335" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">恢复动作</text>
+<text x="461" y="1395" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">保存准备失败，按原协议处理</text>
+<text x="461" y="1457" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">只查原操作或原命令</text>
+<text x="461" y="1519" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">按剩余时限重连或补收输出</text>
+<text x="461" y="1581" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">复用成功结果，按失败原因反馈</text>
+<text x="461" y="1643" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">停止等待并沿原路径传播取消</text>
+<path d="M985 1306L985 1650" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1007" y="1335" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">执行约束</text>
+<text x="1007" y="1395" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">新尝试未开始，不改变旧操作状态</text>
+<text x="1007" y="1457" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">改参数、切换工具、重启均不能清空未知状态</text>
+<text x="1007" y="1519" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">连接失败单独记录，不得重新执行脚本</text>
+<text x="1007" y="1581" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">收到权限拒绝时不得更换主体绕过</text>
+<text x="1007" y="1643" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">本地停止不会撤销已经提交的外部操作</text>
+<rect x="70" y="1693" width="1660" height="67" rx="12" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="98" y="1736" font-size="23" fill="#FFC677" font-weight="650" text-anchor="start">恢复条件</text>
+<text x="304" y="1736" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">在原任务与原阶段内恢复，复核有效权限，继承累计尝试次数及剩余预算。结果未确认时保留未知状态。</text>
+<text x="70" y="1821" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1798L115 1824" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1821" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">检查点与操作账本</text>
+<text x="418" y="1820" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">持久化</text>
+<text x="1728" y="1820" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按检查点续接任务，按原操作核对外部写入</text>
+<rect x="70" y="1863" width="445" height="128" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="292.5" y="1923" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">恢复检查点</text>
+<text x="292.5" y="1959" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已完成步骤 · 预算 · 来源</text>
+<rect x="671" y="1863" width="458" height="128" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="900" y="1923" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">与原账本核对</text>
+<text x="900" y="1959" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">成功 / 拒绝 / 未确认</text>
+<rect x="1285" y="1863" width="445" height="128" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1507.5" y="1923" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">继续独立步骤</text>
+<text x="1507.5" y="1959" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">保留失败与已有成果</text>
+<path d="M520 1927L662 1927" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1136 1927L1277 1927" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="900" y="2038" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="middle">故障窗口可能跨越两个持久化边界。端到端恰好一次还依赖接收方的幂等与结果查询契约。</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">一致性验证</text>
+<text x="330" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">同一调用编号跨响应复用</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">分别配对原始响应和工具回执</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">防止后一次输出覆盖前一次</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">恢复后调用编号变化</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">核对原操作与执行端写入次数</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">调用编号变化不产生新的授权</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">相同内容的两笔独立授权</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留不同的操作身份及其回执</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">不能按内容相同合并两笔操作</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#FFC677" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">3.1  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    3.2 原进程续接   ·   5.1 联合恢复   ·   6.1 外部回执</text>
+</g>
+</svg>

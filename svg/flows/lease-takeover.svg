@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1220" viewBox="0 0 1600 1220" role="img" aria-labelledby="lease-takeover-title lease-takeover-desc">
+  <title id="lease-takeover-title">5.3　多副本租约与故障接管</title>
+  <desc id="lease-takeover-desc">同一份租约在时刻 36 由三个候选副本竞争。比较原持有者成功续租、查询预算可用、旧持有者查完后暂停三条路径，区分执行权和查询次数。</desc>
+  <defs>
+    <marker id="lease-takeover-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="lease-takeover-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="lease-takeover-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="lease-takeover-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1220" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　谁能接管任务</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">模拟时刻 32 → 35 → 36</text>
+    <rect x="27.5" y="149" width="385" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="220" y="201" font-size="29" font-weight="500" fill="#80bfff">到期时刻 36</text>
+    <text x="220" y="245" font-size="32" font-weight="600" fill="#edf6ff">原持有者 · 第 1 代</text>
+    <path d="M414 212H578" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-b)"/>
+    <path d="M790 120 l205 92 -205 92 -205 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="790" y="223" font-size="32" font-weight="600" fill="#edf6ff">已续租？</text>
+    <path d="M996 212H1153" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-t)"/>
+    <rect x="1052" y="151" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="1079" y="184" font-size="28" font-weight="600" fill="#53e5d0">是</text>
+    <rect x="1160" y="149" width="412" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1366" y="201" font-size="29" font-weight="500" fill="#53e5d0">35 续租至 39</text>
+    <text x="1366" y="245" font-size="32" font-weight="600" fill="#edf6ff">无人接管</text>
+    <path d="M790 305V404" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-b)"/>
+    <rect x="821" y="326" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="848" y="359" font-size="28" font-weight="600" fill="#80bfff">否</text>
+    <rect x="565" y="411" width="450" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="790" y="463" font-size="29" font-weight="500" fill="#80bfff">时刻 36 · 比较持有者与代次</text>
+    <text x="790" y="507" font-size="32" font-weight="600" fill="#edf6ff">事务内重读租约</text>
+    <rect x="35" y="329" width="288" height="90" rx="45" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="179" y="385" font-size="32" font-weight="600" fill="#bba1ff">候选副本 1</text>
+    <path d="M325 374H438V474H560" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-p)"/>
+    <rect x="35" y="429" width="288" height="90" rx="45" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="179" y="485" font-size="32" font-weight="600" fill="#bba1ff">候选副本 2</text>
+    <path d="M325 474H438V474H560" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-p)"/>
+    <rect x="35" y="529" width="288" height="90" rx="45" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="179" y="585" font-size="32" font-weight="600" fill="#bba1ff">候选副本 3</text>
+    <path d="M325 574H438V474H560" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-p)"/>
+    <path d="M1016 474H1151" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-b)"/>
+    <rect x="1158" y="411" width="416" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="1366" y="463" font-size="29" font-weight="500" fill="#80bfff">其余候选停止</text>
+    <text x="1366" y="507" font-size="32" font-weight="600" fill="#edf6ff">仅一人取得第 2 代</text>
+    <path d="M22 652H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="710" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　当选者能否确认投递</text>
+    <text x="1572" y="710" fill="#abc5e0" text-anchor="end" font-size="28">接收端已有 1 条记录 · 沿用原操作与剩余次数</text>
+    <rect x="28" y="788" width="412" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="234" y="840" font-size="29" font-weight="500" fill="#53e5d0">原持有者未查询</text>
+    <text x="234" y="884" font-size="32" font-weight="600" fill="#edf6ff">剩余 1 次</text>
+    <rect x="28" y="1011" width="412" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="234" y="1063" font-size="29" font-weight="500" fill="#ffc477">旧持有者已查询后暂停</text>
+    <text x="234" y="1107" font-size="32" font-weight="600" fill="#edf6ff">剩余 0 次</text>
+    <path d="M441 851H576" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-t)"/>
+    <path d="M441 1074H576" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-g)"/>
+    <rect x="583" y="788" width="434" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="800" y="840" font-size="29" font-weight="500" fill="#53e5d0">receiver</text>
+    <text x="800" y="884" font-size="32" font-weight="600" fill="#edf6ff">接管者预扣并查原结果</text>
+    <rect x="583" y="1011" width="434" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="800" y="1063" font-size="29" font-weight="500" fill="#ffc477">paused</text>
+    <text x="800" y="1107" font-size="32" font-weight="600" fill="#edf6ff">拒绝第 1 代迟到写入</text>
+    <path d="M1019 851H1152" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-t)"/>
+    <path d="M1019 1074H1152" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#lease-takeover-g)"/>
+    <rect x="1159" y="788" width="412" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1365" y="840" font-size="29" font-weight="500" fill="#53e5d0">accepted</text>
+    <text x="1365" y="884" font-size="32" font-weight="600" fill="#edf6ff">第 2 代确认受理</text>
+    <rect x="1159" y="1011" width="412" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1365" y="1063" font-size="29" font-weight="500" fill="#ffc477">submitting</text>
+    <text x="1365" y="1107" font-size="32" font-weight="600" fill="#edf6ff">保留待确认</text>
+  </g>
+</svg>

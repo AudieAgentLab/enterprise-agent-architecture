@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2360" viewBox="0 0 1800 2360" role="img" aria-labelledby="title desc">
+<title id="title">文件与图片的上下文管理</title>
+<desc id="desc">一条消息关联表格和截图。预览、沙箱和回读分别取用同一版本的不同表示。对照超限、恢复和按需补图时的请求。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.m{font-family:Consolas,"Liberation Mono",monospace}</style>
+<linearGradient id="bg" x2="1" y2=".8"><stop stop-color="#0D243B"/><stop offset=".5" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#53E8DA"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="2"/>
+<text x="70" y="58" font-size="23" fill="#78B7FF" font-weight="400" text-anchor="start">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="148" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">文件与图片的上下文管理</text>
+<text x="70" y="210" font-size="27" fill="#C8D9EA" font-weight="400" text-anchor="start">同一份材料在会话中可以有多种表示。每次取用都能追溯到用户选择的原件和版本。</text>
+<rect x="1410" y="50" width="160" height="111" rx="11" fill="#102B45" stroke="#78B7FF" stroke-width="2"/>
+<path d="M1430 80h118" stroke="#78B7FF" stroke-width="2.5" fill="none"/>
+<path d="M1430 104h118" stroke="#78B7FF" stroke-width="2.5" fill="none"/>
+<path d="M1430 128h118" stroke="#78B7FF" stroke-width="2.5" fill="none"/>
+<path d="M1475 68v72" stroke="#78B7FF" stroke-width="2.5" fill="none"/>
+<rect x="1525" y="91" width="160" height="111" rx="11" fill="#102B45" stroke="#53E8DA" stroke-width="2"/>
+<path d="M1543 180l40 -40 22 21 18 -16 45 35" stroke="#53E8DA" stroke-width="2.5" fill="none"/>
+<circle cx="1636" cy="120" r="10" fill="#53E8DA"/>
+<path d="M70 251H1730" stroke="#2B4966" stroke-width="2.5" fill="none"/>
+<text x="70" y="318" font-size="25" fill="#53E8DA" font-weight="600" text-anchor="start" class="m">01</text>
+<path d="M120 293v29" stroke="#4A6C8F" stroke-width="2.5" fill="none"/>
+<text x="145" y="318" font-size="33" fill="#EFF7FF" font-weight="700" text-anchor="start">原始消息与附件的绑定</text>
+<text x="1728" y="318" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="end">媒体索引保留原消息位置、图片序号和类型，列出索引时无需装入像素</text>
+<rect x="70" y="359" width="1660" height="98" rx="14" fill="#11324A" stroke="none" stroke-width="2"/>
+<text x="106" y="420" font-size="27" fill="#53E8DA" font-weight="700" text-anchor="start">用户请求</text>
+<text x="344" y="420" font-size="32" fill="#EFF7FF" font-weight="600" text-anchor="start">“用第二份表按天汇总，再对照这张截图里的标记复核。”</text>
+<path d="M335 457v40" stroke="#53E8DA" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="70" y="503" width="530" height="149" rx="14" fill="#0E2036" stroke="#24374C" stroke-width="2"/>
+<text x="98" y="560" font-size="30" fill="#9EB5CE" font-weight="600" text-anchor="start" class="m">01   sales.csv</text>
+<text x="98" y="615" font-size="26" fill="#EFF7FF" font-weight="600" text-anchor="start" class="m">S1-v1</text>
+<text x="261" y="615" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">同名，未选中</text>
+<path d="M900 457v40" stroke="#53E8DA" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="635" y="503" width="530" height="149" rx="14" fill="#0E2036" stroke="#315270" stroke-width="2"/>
+<text x="663" y="560" font-size="30" fill="#78B7FF" font-weight="600" text-anchor="start" class="m">02   sales.csv</text>
+<text x="663" y="615" font-size="26" fill="#EFF7FF" font-weight="600" text-anchor="start" class="m">S2-v3</text>
+<text x="826" y="615" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">选定的表格原件</text>
+<path d="M1465 457v40" stroke="#53E8DA" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="1200" y="503" width="530" height="149" rx="14" fill="#0E2036" stroke="#315270" stroke-width="2"/>
+<text x="1228" y="560" font-size="30" fill="#BCA3FF" font-weight="600" text-anchor="start" class="m">03   mark.png</text>
+<text x="1228" y="615" font-size="26" fill="#EFF7FF" font-weight="600" text-anchor="start" class="m">I7-v2</text>
+<text x="1391" y="615" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">复核时使用的原图</text>
+<text x="70" y="735" font-size="25" fill="#53E8DA" font-weight="600" text-anchor="start" class="m">02</text>
+<path d="M120 710v29" stroke="#4A6C8F" stroke-width="2.5" fill="none"/>
+<text x="145" y="735" font-size="33" fill="#EFF7FF" font-weight="700" text-anchor="start">根据用途读取不同内容</text>
+<text x="1728" y="735" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="end">预览可以帮助选取文件，精确计算要读取原始记录</text>
+<rect x="70" y="777" width="530" height="274" rx="14" fill="#0E2036" stroke="#284864" stroke-width="2"/>
+<rect x="97" y="777" width="91" height="5" rx="2" fill="#78B7FF" stroke="none" stroke-width="2"/>
+<text x="98" y="843" font-size="32" fill="#EFF7FF" font-weight="700" text-anchor="start">模型选表</text>
+<text x="98" y="903" font-size="27" fill="#78B7FF" font-weight="600" text-anchor="start">S2-v3   /   预览</text>
+<text x="98" y="966" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">列名、样本行</text>
+<text x="98" y="1011" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">第一天只展示了 12</text>
+<rect x="635" y="777" width="530" height="274" rx="14" fill="#0E2036" stroke="#284864" stroke-width="2"/>
+<rect x="662" y="777" width="91" height="5" rx="2" fill="#53E8DA" stroke="none" stroke-width="2"/>
+<text x="663" y="843" font-size="32" fill="#EFF7FF" font-weight="700" text-anchor="start">沙箱汇总</text>
+<text x="663" y="903" font-size="27" fill="#53E8DA" font-weight="600" text-anchor="start">S2-v3   /   完整原件</text>
+<text x="663" y="966" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">input/S2-v3.csv</text>
+<text x="663" y="1011" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">第一天 12 + 18 = 30</text>
+<rect x="1200" y="777" width="530" height="274" rx="14" fill="#0E2036" stroke="#284864" stroke-width="2"/>
+<rect x="1227" y="777" width="91" height="5" rx="2" fill="#BCA3FF" stroke="none" stroke-width="2"/>
+<text x="1228" y="843" font-size="32" fill="#EFF7FF" font-weight="700" text-anchor="start">视觉复核</text>
+<text x="1228" y="903" font-size="27" fill="#BCA3FF" font-weight="600" text-anchor="start">I7-v2   /   原图</text>
+<text x="1228" y="966" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">位置、颜色、标注关系</text>
+<text x="1228" y="1011" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">识别文字可能漏掉标记</text>
+<rect x="70" y="1075" width="1660" height="80" rx="14" fill="#10323D" stroke="none" stroke-width="2"/>
+<text x="100" y="1125" font-size="25" fill="#53E8DA" font-weight="700" text-anchor="start">分支隔离</text>
+<text x="318" y="1125" font-size="25" fill="#EFF7FF" font-weight="400" text-anchor="start">按用户、空间、任务和分支确定可用来源。沙箱只装载获准的输入，回读原图时再核对读权。</text>
+<text x="70" y="1241" font-size="25" fill="#53E8DA" font-weight="600" text-anchor="start" class="m">03</text>
+<path d="M120 1216v29" stroke="#4A6C8F" stroke-width="2.5" fill="none"/>
+<text x="145" y="1241" font-size="33" fill="#EFF7FF" font-weight="700" text-anchor="start">移出窗口之后，如何再次看图？</text>
+<text x="1728" y="1241" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="end">合成容量单位　/　固定部分含输出预留　/　条长按占用绘制</text>
+<rect x="390" y="1286" width="24" height="24" rx="4" fill="#78B7FF" stroke="none" stroke-width="2"/>
+<text x="431" y="1308" font-size="24" fill="#C8D9EA" font-weight="400" text-anchor="start">固定 60</text>
+<rect x="675" y="1286" width="24" height="24" rx="4" fill="#53E8DA" stroke="none" stroke-width="2"/>
+<text x="716" y="1308" font-size="24" fill="#C8D9EA" font-weight="400" text-anchor="start">表格 42</text>
+<rect x="960" y="1286" width="24" height="24" rx="4" fill="#BCA3FF" stroke="none" stroke-width="2"/>
+<text x="1001" y="1308" font-size="24" fill="#C8D9EA" font-weight="400" text-anchor="start">图片 44</text>
+<rect x="1245" y="1286" width="24" height="24" rx="4" fill="#FFC677" stroke="none" stroke-width="2"/>
+<text x="1286" y="1308" font-size="24" fill="#C8D9EA" font-weight="400" text-anchor="start">每份引用 4</text>
+<text x="72" y="1393" font-size="29" fill="#EFF7FF" font-weight="600" text-anchor="start">组装前估算</text>
+<rect x="390" y="1363" width="1110" height="36" rx="5" fill="#172B42" stroke="none" stroke-width="2"/>
+<rect x="390" y="1363" width="447" height="36" rx="4" fill="#78B7FF" stroke="none" stroke-width="2"/>
+<rect x="840" y="1363" width="312" height="36" rx="4" fill="#53E8DA" stroke="none" stroke-width="2"/>
+<rect x="1155" y="1363" width="327" height="36" rx="4" fill="#BCA3FF" stroke="none" stroke-width="2"/>
+<path d="M1140 1354v54" stroke="#EFF7FF" stroke-width="2.5" fill="none"/>
+<text x="1728" y="1393" font-size="30" fill="#FFC677" font-weight="700" text-anchor="end" class="m">146 / 100</text>
+<text x="390" y="1455" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">即使没有旧消息，两个工具回执一起进入请求也会超限。</text>
+<text x="72" y="1536" font-size="29" fill="#EFF7FF" font-weight="600" text-anchor="start">保留两份引用</text>
+<rect x="390" y="1506" width="1110" height="36" rx="5" fill="#172B42" stroke="none" stroke-width="2"/>
+<rect x="390" y="1506" width="447" height="36" rx="4" fill="#78B7FF" stroke="none" stroke-width="2"/>
+<rect x="840" y="1506" width="27" height="36" rx="4" fill="#FFC677" stroke="none" stroke-width="2"/>
+<rect x="870" y="1506" width="27" height="36" rx="4" fill="#FFC677" stroke="none" stroke-width="2"/>
+<path d="M1140 1497v54" stroke="#EFF7FF" stroke-width="2.5" fill="none"/>
+<text x="1728" y="1536" font-size="30" fill="#53E8DA" font-weight="700" text-anchor="end" class="m">68 / 100</text>
+<text x="390" y="1598" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">只移出表格正文仍需 108。再移出图片，原始响应、调用关系与版本引用继续保留。</text>
+<text x="72" y="1679" font-size="29" fill="#EFF7FF" font-weight="600" text-anchor="start">按需补读原图</text>
+<rect x="390" y="1649" width="1110" height="36" rx="5" fill="#172B42" stroke="none" stroke-width="2"/>
+<rect x="390" y="1649" width="447" height="36" rx="4" fill="#78B7FF" stroke="none" stroke-width="2"/>
+<rect x="840" y="1649" width="27" height="36" rx="4" fill="#FFC677" stroke="none" stroke-width="2"/>
+<rect x="870" y="1649" width="27" height="36" rx="4" fill="#FFC677" stroke="none" stroke-width="2"/>
+<rect x="900" y="1649" width="327" height="36" rx="4" fill="#BCA3FF" stroke="none" stroke-width="2"/>
+<path d="M1290 1640v54" stroke="#EFF7FF" stroke-width="2.5" fill="none"/>
+<text x="1728" y="1679" font-size="30" fill="#53E8DA" font-weight="700" text-anchor="end" class="m">112 / 120</text>
+<text x="390" y="1741" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">窗口扩大后，旧引用保持不变。模型请求核图时，按 I7-v2 取回图片，追加新的工具回执。</text>
+<path d="M70 1793H1730" stroke="#2B4966" stroke-width="2.5" fill="none"/>
+<text x="70" y="1868" font-size="25" fill="#53E8DA" font-weight="600" text-anchor="start" class="m">04</text>
+<path d="M120 1843v29" stroke="#4A6C8F" stroke-width="2.5" fill="none"/>
+<text x="145" y="1868" font-size="33" fill="#EFF7FF" font-weight="700" text-anchor="start">同一条历史引用的三种结果</text>
+<text x="1728" y="1868" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="end">若上限仍为 100，复核原图还缺 12 个单位。保留缺口，暂停发送。</text>
+<rect x="70" y="1910" width="1660" height="82" rx="5" fill="#11273D" stroke="none" stroke-width="2"/>
+<text x="97" y="1961" font-size="26" fill="#53E8DA" font-weight="600" text-anchor="start">原图已有新版</text>
+<text x="393" y="1961" font-size="25" fill="#EFF7FF" font-weight="400" text-anchor="start">I7-v3 仍沿用原文件名</text>
+<text x="922" y="1961" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">复核旧标记取 I7-v2，比较两版时分别标明来源。</text>
+<rect x="70" y="1996" width="1660" height="82" rx="5" fill="#0C1D30" stroke="none" stroke-width="2"/>
+<text x="97" y="2047" font-size="26" fill="#FFC677" font-weight="600" text-anchor="start">原版本已撤权</text>
+<text x="393" y="2047" font-size="25" fill="#EFF7FF" font-weight="400" text-anchor="start">引用仍在，旧图不可读</text>
+<text x="922" y="2047" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">停止补图，按权限处理已有的缩略图和派生文字。</text>
+<rect x="70" y="2082" width="1660" height="82" rx="5" fill="#11273D" stroke="none" stroke-width="2"/>
+<text x="97" y="2133" font-size="26" fill="#FFC677" font-weight="600" text-anchor="start">原件已过期</text>
+<text x="393" y="2133" font-size="25" fill="#EFF7FF" font-weight="400" text-anchor="start">仍有文字摘录，缺少像素</text>
+<text x="922" y="2133" font-size="25" fill="#C8D9EA" font-weight="400" text-anchor="start">保留可核实的表格小计，标记位置待核实。</text>
+<text x="72" y="2241" font-size="24" fill="#78B7FF" font-weight="600" text-anchor="start">离线实验</text>
+<text x="250" y="2241" font-size="25" fill="#EFF7FF" font-weight="500" text-anchor="start" class="m">python examples/context_window.py</text>
+<text x="1728" y="2241" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="end">使用合成像素矩阵与容量预算，未调用视觉模型。</text>
+<g class="standalone-footer">
+<path d="M70 2310H1730" stroke="#2B4966" stroke-width="2.5" fill="none"/>
+<text x="72" y="2346" font-size="20" fill="#78B7FF" font-weight="400" text-anchor="start">2.3  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.1 上下文窗口   ·   5.2 工作区隔离   ·   6.2 文件版本</text>
+</g>
+</svg>

@@ -1,0 +1,261 @@
+{
+  "discovery": {
+    "14-mixed": {
+      "additional_loads": 2,
+      "full": 6879,
+      "progressive": 3396
+    },
+    "14-repeat": {
+      "additional_loads": 1,
+      "full": 4586,
+      "progressive": 1782
+    },
+    "2-mixed": {
+      "additional_loads": 2,
+      "full": 1041,
+      "progressive": 1466
+    },
+    "2-repeat": {
+      "additional_loads": 1,
+      "full": 694,
+      "progressive": 624
+    }
+  },
+  "history": {
+    "append": {
+      "boundary": "full history",
+      "common_bytes": 425,
+      "first_change": "$.messages[6]",
+      "request_bytes": 463,
+      "retained": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "compact": {
+      "boundary": "capacity boundary",
+      "common_bytes": 225,
+      "first_change": "$.messages[0].content",
+      "request_bytes": 384,
+      "retained": [
+        "B",
+        "C"
+      ]
+    },
+    "revoke": {
+      "boundary": "access boundary",
+      "common_bytes": 225,
+      "first_change": "$.messages[0].content",
+      "request_bytes": 308,
+      "retained": [
+        "C"
+      ]
+    }
+  },
+  "quality": {
+    "file_errors": {
+      "v1": [
+        "Y.duration"
+      ],
+      "v2": []
+    },
+    "k1": {
+      "recall": 0.0,
+      "rr": 0.0,
+      "visible": 1
+    },
+    "k2": {
+      "recall": 1.0,
+      "rr": 0.5,
+      "visible": 2
+    },
+    "revoked": {
+      "recall": null,
+      "rr": null,
+      "visible": 0
+    }
+  },
+  "recovery": {
+    "client_left": {
+      "action": "finished",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "next_tenant": "B",
+      "phase": "accepted"
+    },
+    "control": {
+      "action": "finished",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "accepted"
+    },
+    "damaged": {
+      "action": "review",
+      "after": 0,
+      "attempts_left": 1,
+      "before": 0,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "review"
+    },
+    "deadline": {
+      "action": "pause",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "submitting"
+    },
+    "intent": {
+      "action": "lookup",
+      "after": 0,
+      "attempts_left": 0,
+      "before": 0,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "submitting"
+    },
+    "partition": {
+      "action": "hold",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "submitting"
+    },
+    "receipt": {
+      "action": "local",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "accepted"
+    },
+    "receiver": {
+      "action": "lookup",
+      "after": 1,
+      "attempts_left": 0,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "accepted"
+    },
+    "revoked": {
+      "action": "blocked",
+      "after": 1,
+      "attempts_left": 1,
+      "before": 1,
+      "catch_up": [],
+      "next_tenant": "B",
+      "phase": "submitting"
+    }
+  },
+  "schedule": {
+    "fifo": {
+      "A": {
+        "finished": 15,
+        "first_tick": 0,
+        "in_flight": 0,
+        "p95_started": 56,
+        "rejected": 2,
+        "slot_ticks": 60,
+        "started": 15,
+        "waiting": 9
+      },
+      "B": {
+        "finished": 0,
+        "first_tick": null,
+        "in_flight": 0,
+        "p95_started": null,
+        "rejected": 2,
+        "slot_ticks": 0,
+        "started": 0,
+        "waiting": 24
+      }
+    },
+    "overestimate": {
+      "A": {
+        "finished": 9,
+        "first_tick": 0,
+        "in_flight": 0,
+        "p95_started": 56,
+        "rejected": 2,
+        "slot_ticks": 36,
+        "started": 9,
+        "waiting": 15
+      },
+      "B": {
+        "finished": 24,
+        "first_tick": 4,
+        "in_flight": 0,
+        "p95_started": 46,
+        "rejected": 2,
+        "slot_ticks": 24,
+        "started": 24,
+        "waiting": 0
+      }
+    },
+    "weighted_cost": {
+      "A": {
+        "finished": 10,
+        "first_tick": 0,
+        "in_flight": 0,
+        "p95_started": 54,
+        "rejected": 2,
+        "slot_ticks": 40,
+        "started": 10,
+        "waiting": 14
+      },
+      "B": {
+        "finished": 20,
+        "first_tick": 4,
+        "in_flight": 0,
+        "p95_started": 58,
+        "rejected": 2,
+        "slot_ticks": 20,
+        "started": 20,
+        "waiting": 4
+      }
+    },
+    "weighted_count": {
+      "A": {
+        "finished": 13,
+        "first_tick": 0,
+        "in_flight": 1,
+        "p95_started": 59,
+        "rejected": 2,
+        "slot_ticks": 53,
+        "started": 14,
+        "waiting": 10
+      },
+      "B": {
+        "finished": 7,
+        "first_tick": 4,
+        "in_flight": 0,
+        "p95_started": 58,
+        "rejected": 2,
+        "slot_ticks": 7,
+        "started": 7,
+        "waiting": 17
+      }
+    }
+  }
+}

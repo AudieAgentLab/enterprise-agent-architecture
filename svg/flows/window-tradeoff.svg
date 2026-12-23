@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="750" viewBox="0 0 1600 750" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title>窗口起点的稳定性与历史证据回读</title>
+  <desc>从第 30 组历史开始观察。滑动窗口持续保留 30 组。分批窗口在第 31 和 57 组回到 5 组，两段各有 15 次需要额外读取倒数第 20 组。</desc>
+  <rect width="1600" height="750" rx="20" fill="#0e2238"/>
+  <g font-size="31" fill="#e2efff">
+    <text x="56" y="63" font-weight="bold">自动带入的历史组数</text>
+    <path d="M660 53h65" stroke="#7ebcff" stroke-width="6" stroke-dasharray="12 6"/>
+    <text x="742" y="63">逐组滑动</text>
+    <path d="M933 53h65" stroke="#54e5d4" stroke-width="6"/>
+    <text x="1015" y="63">分批收缩</text>
+    <rect x="1210" y="32" width="30" height="30" fill="#fbbf67" fill-opacity=".24" stroke="#fbbf67"/>
+    <text x="1254" y="63">补读倒数第 20 组</text>
+  </g>
+  <path d="M140 150H1440M140 270H1440M140 390H1440M140 450H1440M140 510H1440" fill="none" stroke="#37536c" stroke-width="2"/>
+  <path d="M165 150h375v360H165ZM815 150h375v360H815Z" fill="#fbbf67" fill-opacity=".12"/>
+  <path d="M140 270H1440" stroke="#fbbf67" stroke-width="3" stroke-dasharray="7 8"/>
+  <path d="M140 150H1440" stroke="#7ebcff" stroke-width="6" stroke-dasharray="12 6"/>
+  <path d="M140 150L165 450 790 150 815 450 1440 150" stroke-linejoin="round" fill="none" stroke="#54e5d4" stroke-width="7"/>
+  <g fill="#54e5d4" stroke="#0e2238" stroke-width="3">
+    <circle cx="165" cy="450" r="10"/><circle cx="815" cy="450" r="10"/>
+    <circle cx="790" cy="150" r="10"/><circle cx="1440" cy="150" r="10"/>
+    <circle cx="540" cy="270" r="10"/><circle cx="1190" cy="270" r="10"/>
+  </g>
+  <g fill="#b7d0eb" font-size="29" text-anchor="end">
+    <text x="104" y="160">30</text><text x="104" y="280" fill="#ffca7e">20</text>
+    <text x="104" y="400">10</text><text x="104" y="460">5</text>
+  </g>
+  <g font-size="29" fill="#cce2f7" text-anchor="middle">
+    <text x="165" y="550">31</text><text x="540" y="550">46</text>
+    <text x="815" y="550">57</text><text x="1190" y="550">72</text>
+    <text x="1440" y="550">82</text>
+    <text x="350" y="220" fill="#ffca7e">补读 15 次</text><text x="1000" y="220" fill="#ffca7e">补读 15 次</text>
+    <text x="790" y="598">已完成的历史组数</text>
+  </g>
+  <path d="M52 630H1548" stroke="#37536c" stroke-width="2"/>
+  <text x="60" y="699" font-size="32" fill="#54e5d4" font-weight="bold">固定第 12 组</text>
+  <text x="310" y="699" font-size="31" fill="#e2efff">分批窗口在 31、57 处各补读一次。其余 50 次沿用上下文中的正文。</text>
+</svg>

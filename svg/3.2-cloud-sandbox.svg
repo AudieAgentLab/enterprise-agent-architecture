@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">云端沙箱、文件存储与进程续接</title><desc id="desc">预热缩短启动等待，工作区复用已准备的输入，交付文件独立保存。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#B39BFF" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">云端沙箱、文件存储与进程续接</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">预热环境可以缩短启动等待。计算能否跨实例继续，取决于中间文件保存在哪里。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#B39BFF" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#B39BFF" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M5 9H35V31H5ZM11 15L17 20L11 25M22 25H29" fill="none" stroke="#B39BFF" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#B39BFF" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">3.2  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">工作区、实例与进程</text>
+<text x="449.5" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">资源范围</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按任务定位工作区，在原实例内核对进程身份</text>
+<rect x="70" y="358" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">执行作用域</text>
+<text x="255" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">身份 · 空间 · 原任务</text>
+<rect x="500" y="358" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="685" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">工作区</text>
+<text x="685" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">授权输入 · 租约 · 清单</text>
+<path d="M444 413.5L493 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="358" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1115" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">隔离实例</text>
+<text x="1115" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">实例 ID · 环境配置</text>
+<path d="M874 413.5L923 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="358" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1545" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">命令进程</text>
+<text x="1545" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">命令 ID · PID · 输出</text>
+<path d="M1304 413.5L1353 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="70" y="539" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 516L115 542" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><marker id="flowarrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8L2 4Z" fill="#53E8DA"/></marker></defs>
+<text x="139" y="539" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">从持久存储到沙箱工作区</text>
+<text x="1728" y="539" font-size="22" fill="#9EB5CE" font-weight="400" text-anchor="end">授权选定 S2-v3   /   两条传输路径按网络策略择一</text>
+<rect x="70" y="660" width="276" height="114" rx="13" fill="#0E233A" stroke="#315470" stroke-width="1.8"/>
+<text x="208" y="703" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="middle">原件存储</text>
+<text x="208" y="744" font-size="22" fill="#EFF7FF" font-weight="400" text-anchor="middle">按版本定位原件</text>
+<rect x="420" y="579" width="388" height="114" rx="13" fill="#0E233A" stroke="#315470" stroke-width="1.8"/>
+<text x="614" y="622" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="middle">允许访问来源</text>
+<text x="614" y="663" font-size="22" fill="#EFF7FF" font-weight="400" text-anchor="middle">沙箱按授权直接拉取</text>
+<rect x="420" y="741" width="388" height="114" rx="13" fill="#0E233A" stroke="#315470" stroke-width="1.8"/>
+<text x="614" y="784" font-size="26" fill="#C1A8FF" font-weight="700" text-anchor="middle">沙箱禁网</text>
+<text x="614" y="825" font-size="22" fill="#EFF7FF" font-weight="400" text-anchor="middle">执行服务临时落盘并流式传入</text>
+<rect x="889" y="660" width="368" height="114" rx="13" fill="#0E233A" stroke="#315470" stroke-width="1.8"/>
+<text x="1073" y="703" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="middle">工作区内的来源副本</text>
+<text x="1073" y="744" font-size="22" fill="#EFF7FF" font-weight="400" text-anchor="middle">命中时跳过重复传输</text>
+<rect x="1340" y="660" width="390" height="114" rx="13" fill="#0E233A" stroke="#315470" stroke-width="1.8"/>
+<text x="1535" y="703" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="middle">命令工作文件</text>
+<text x="1535" y="744" font-size="22" fill="#EFF7FF" font-weight="400" text-anchor="middle">每次复制，允许脚本修改</text>
+<path d="M346 717H380V636H412" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<path d="M380 717V798H412" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<path d="M808 636H846V717H881" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<path d="M808 798H846V717H881" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<path d="M1257 717H1332" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<text x="1073" y="624" font-size="22" fill="#53E8DA" font-weight="500" text-anchor="middle">先核读权，再查副本</text>
+<text x="1535" y="624" font-size="22" fill="#9EB5CE" font-weight="400" text-anchor="middle">模型只需来源引用与结果</text>
+<path d="M1535 774V879" fill="none" stroke="#53E8DA" stroke-width="2.6" marker-end="url(#flowarrow)"/>
+<rect x="70" y="887" width="1660" height="91" rx="13" fill="#0C303D" stroke="#1B4D58" stroke-width="1.8"/>
+<text x="99" y="942" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">输出分流</text>
+<text x="290" y="942" font-size="26" fill="#EFF7FF" font-weight="500" text-anchor="start">继续加工   →   显式保存会话临时稿 D7　　　　确认交付   →   独立保存并回读版本 V3</text>
+<text x="70" y="1035" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1012L115 1038" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1035" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">命令状态机</text>
+<text x="323.5" y="1034" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">命令生命周期</text>
+<text x="1728" y="1034" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">实线为常规路径，虚线为异常分支与补收</text>
+<rect x="70" y="1081" width="292" height="109" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="216" y="1131.5" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">PREPARING</text>
+<text x="216" y="1167.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">准备文件</text>
+<rect x="412" y="1081" width="292" height="109" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="558" y="1131.5" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">SUBMITTING</text>
+<text x="558" y="1167.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">提交启动请求</text>
+<path d="M366 1136L405 1136" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="754" y="1081" width="292" height="109" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="900" y="1131.5" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">RUNNING</text>
+<text x="900" y="1167.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已记录 PID</text>
+<path d="M708 1136L747 1136" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1096" y="1081" width="292" height="109" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1242" y="1131.5" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">COLLECTING</text>
+<text x="1242" y="1167.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已退出，待收输出</text>
+<path d="M1050 1136L1089 1136" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1438" y="1081" width="292" height="109" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1584" y="1131.5" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">EXITED</text>
+<text x="1584" y="1167.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已保存命令终态</text>
+<path d="M1392 1136L1431 1136" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M216 1193V1266" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<path d="M558 1193V1233H380V1266" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<path d="M558 1193V1233H792V1266" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<path d="M900 1193V1266" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<path d="M1094 1323H1242V1197" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<rect x="70" y="1274" width="486" height="113" rx="12" fill="#362B24" stroke="#FFC677" stroke-width="1.8"/>
+<text x="313" y="1326.5" font-size="24" fill="#EFF7FF" font-weight="700" text-anchor="middle">NOT_SUBMITTED</text>
+<text x="313" y="1362.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">准备失败，确认启动请求未发出</text>
+<rect x="608" y="1274" width="483" height="113" rx="12" fill="#362B24" stroke="#FFC677" stroke-width="1.8"/>
+<text x="849.5" y="1326.5" font-size="24" fill="#EFF7FF" font-weight="700" text-anchor="middle">UNKNOWN</text>
+<text x="849.5" y="1362.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已派发但未确认，禁止自动重放</text>
+<text x="1284" y="1287" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">延迟收到退出回执</text>
+<text x="1284" y="1328" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">转入输出补收，保留原命令</text>
+<text x="1284" y="1367" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">同时核对退出码与交付回执</text>
+<rect x="70" y="1422" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="1465" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">断流续接</text>
+<text x="304" y="1465" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">核对实例、命令与进程身份后续接。启动结果不明时先查原记录。进程退出与文件交付分别确认。</text>
+<text x="70" y="1550" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1527L115 1553" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1550" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">租约回收与状态归档</text>
+<text x="449.5" y="1549" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">结果核对</text>
+<text x="1728" y="1549" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">回收程序不接管任务恢复</text>
+<rect x="70" y="1583" width="376" height="98" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="258" y="1628" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">扫描到期记录</text>
+<text x="258" y="1664" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">仅选取已到期的租约</text>
+<rect x="498" y="1583" width="376" height="98" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="686" y="1628" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">按工作区尝试加锁</text>
+<text x="686" y="1664" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">未获锁则跳过</text>
+<path d="M450 1632L491 1632" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="926" y="1583" width="376" height="98" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="1114" y="1628" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">锁内复核租期</text>
+<text x="1114" y="1664" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">已续租则保留</text>
+<path d="M878 1632L919 1632" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1354" y="1583" width="376" height="98" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1542" y="1628" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">提交释放请求</text>
+<text x="1542" y="1664" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">按实际回执记状态</text>
+<path d="M1306 1632L1347 1632" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="70" y="1717" width="1660" height="288" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1718" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1756" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">实例回收前留下的内容</text>
+<text x="92" y="1813.5" font-size="21" fill="#EFF7FF" font-weight="600" text-anchor="start">工作区来源副本与可写文件</text>
+<path d="M92 1834L1708 1834" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1870.5" font-size="21" fill="#EFF7FF" font-weight="600" text-anchor="start">仍在运行的原进程</text>
+<path d="M92 1891L1708 1891" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1927.5" font-size="21" fill="#EFF7FF" font-weight="600" text-anchor="start">已登记的会话临时稿 D7</text>
+<path d="M92 1948L1708 1948" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1984.5" font-size="21" fill="#EFF7FF" font-weight="600" text-anchor="start">已独立保存的交付版本 V3</text>
+<path d="M717 1727L717 1989" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="739" y="1756" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">可用范围</text>
+<text x="739" y="1813.5" font-size="21" fill="#53E8DA" font-weight="400" text-anchor="start">当前实例</text>
+<text x="739" y="1870.5" font-size="21" fill="#FFC677" font-weight="400" text-anchor="start">原实例与原命令</text>
+<text x="739" y="1927.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">同一会话，受有效期限制</text>
+<text x="739" y="1984.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">按交付版本与当前读权</text>
+<path d="M1199 1727L1199 1989" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1221" y="1756" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">实例回收后的处理</text>
+<text x="1221" y="1813.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">需要时重新装载获准的原件</text>
+<text x="1221" y="1870.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">不能迁移进程，按原记录核实终态</text>
+<text x="1221" y="1927.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">按引用装入新工作区，继续加工</text>
+<text x="1221" y="1984.5" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">从交付存储独立回读</text>
+<rect x="70" y="2027" width="1660" height="67" rx="12" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="98" y="2070" font-size="23" fill="#FFC677" font-weight="650" text-anchor="start">续做边界</text>
+<text x="304" y="2070" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">临时稿只保存选中的文件。它不恢复进程内存，也不能作为正式交付凭据。过期或撤权后，明确报告缺口。</text>
+<text x="72" y="2153" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="start">故障验证</text>
+<text x="298" y="2152" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="start">分配</text>
+<text x="298" y="2194" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">延迟可见 → 仅建一个实例</text>
+<text x="771" y="2152" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="start">执行</text>
+<text x="771" y="2194" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">断开事件流 → 不重启进程</text>
+<text x="1272" y="2152" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="start">回收</text>
+<text x="1272" y="2194" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">并发续租 → 不误释放</text>
+<path d="M70 2234L1730 2234" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2280" font-size="22" fill="#9EB5CE" font-weight="400" text-anchor="start">未收到释放回执时仍需按原实例核查。状态归档、文件保存和进程退出分别取证。</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#B39BFF" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">3.2  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    3.1 操作账本   ·   5.2 资源隔离   ·   6.2 文件交付</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+name: "基准结果与测量口径"
+description: "比较实验结果、基线偏差、统计分母或遗漏的样本"
+title: "[基准] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        尽量让两组实验只改变一个条件。模拟时间、传输字节和真实账单各自使用独立单位。
+        **这里的内容会公开。** 请用合成数据替换现场样本，省略账号、密钥、内部地址和个人路径。请勿上传原始日志、未脱敏截图或可利用的漏洞细节。
+  - type: input
+    id: environment
+    attributes:
+      label: "基线与运行条件"
+      description: "注明代码版本、套件、运行环境及基线来源。"
+      placeholder: "Python 3.11，schedule，仓库基线"
+    validations:
+      required: true
+  - type: textarea
+    id: workload
+    attributes:
+      label: "复现与变量"
+      description: "提供命令和合成负载，说明两组之间改变了什么。窗口实验请注明连续复核同一来源，还是每次更换来源。"
+      placeholder: "python -m benchmarks --suite schedule --check，固定到达顺序，仅调整成本估计。"
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: "指标与分母"
+      description: "说明单位、观测窗口、样本筛选方式以及被拒和未完成任务的处理。"
+      placeholder: "按租户统计前 60 步的占用，另列未开始数和仍在执行数。"
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: "结果与疑问"
+      description: "并列给出基线和观测值。缺少计量时请标为未知。"
+      placeholder: "占用比例已接近权重，为什么已启动任务的等待分位数没有改善？"
+    validations:
+      required: true

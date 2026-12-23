@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">端到端观测与性能归因</title><desc id="desc">从任务耗时下钻到单次模型请求与工具调用，联合判断延迟、成本和首次交付质量。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#FFC677" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">端到端观测与性能归因</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">从任务耗时下钻到单次模型请求与工具调用，联合判断延迟、成本和首次交付质量。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M2 21H9L15 7L22 33L28 15L32 21H38" fill="none" stroke="#FFC677" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#FFC677" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">7.1  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">从任务到单次调用</text>
+<text x="418" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">追踪范围</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按调用身份关联证据，保留各自的时间起点</text>
+<rect x="70" y="353" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="404.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">用户侧耗时</text>
+<text x="255" y="440.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">附件准备与服务端处理</text>
+<rect x="500" y="353" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="685" y="404.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">任务与请求</text>
+<text x="685" y="440.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">阶段 · 尝试 · 结果</text>
+<path d="M444 408.5L493 408.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="353" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1115" y="404.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">模型与工具</text>
+<text x="1115" y="440.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">首响应 · 首段文本 · 用量</text>
+<path d="M874 408.5L923 408.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="353" width="370" height="111" rx="12" fill="#362B24" stroke="#FFC677" stroke-width="1.8"/>
+<text x="1545" y="404.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">执行与交付</text>
+<text x="1545" y="440.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">命令 · 版本 · 回执</text>
+<path d="M1304 408.5L1353 408.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="70" y="486" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="529" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">测量边界</text>
+<text x="304" y="529" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">服务端耗时从请求处理开始计算。附件准备时间另记，模型首响应和首段文本从模型调用开始计时。</text>
+<text x="70" y="619" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 596L115 622" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="619" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">并行耗时与关键路径</text>
+<text x="449.5" y="618" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">关键路径</text>
+<text x="1728" y="618" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">合成示例  /  单位为秒，所有分支完成后才进入交付</text>
+<rect x="70" y="654" width="1660" height="540" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<path d="M386 729L386 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="386" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">0 s</text>
+<path d="M549 729L549 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="549" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">1 s</text>
+<path d="M712 729L712 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="712" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">2 s</text>
+<path d="M875 729L875 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="875" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">3 s</text>
+<path d="M1038 729L1038 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="1038" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">4 s</text>
+<path d="M1201 729L1201 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="1201" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">5 s</text>
+<path d="M1364 729L1364 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="1364" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">6 s</text>
+<path d="M1527 729L1527 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="1527" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">7 s</text>
+<path d="M1690 729L1690 1101" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<text x="1690" y="707" font-size="20" fill="#9EB5CE" font-weight="400" text-anchor="middle">8 s</text>
+<text x="99" y="766" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">附件准备</text>
+<rect x="387" y="735" width="128.39999999999998" height="43" rx="8" fill="#123456" stroke="#78B7FF" stroke-width="1.6"/>
+<text x="451.2" y="765" font-size="21" fill="#78B7FF" font-weight="600" text-anchor="middle">0.8 s</text>
+<text x="99" y="828" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">模型决策</text>
+<rect x="517.4" y="797" width="193.60000000000002" height="43" rx="8" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.6"/>
+<text x="614.2" y="827" font-size="21" fill="#53E8DA" font-weight="600" text-anchor="middle">1.2 s</text>
+<text x="99" y="890" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具 A</text>
+<rect x="713" y="859" width="682.5999999999999" height="43" rx="8" fill="#272549" stroke="#B39BFF" stroke-width="1.6"/>
+<text x="1054.3" y="889" font-size="21" fill="#B39BFF" font-weight="600" text-anchor="middle">4.2 s</text>
+<text x="99" y="952" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具 B</text>
+<rect x="713" y="921" width="389.20000000000005" height="43" rx="8" fill="#123456" stroke="#78B7FF" stroke-width="1.6"/>
+<text x="907.6" y="951" font-size="21" fill="#78B7FF" font-weight="600" text-anchor="middle">2.4 s</text>
+<text x="99" y="1014" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具 C</text>
+<rect x="713" y="983" width="535.9000000000001" height="43" rx="8" fill="#123456" stroke="#78B7FF" stroke-width="1.6"/>
+<text x="980.95" y="1013" font-size="21" fill="#78B7FF" font-weight="600" text-anchor="middle">3.3 s</text>
+<text x="99" y="1076" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">汇总与交付</text>
+<rect x="1397.6" y="1045" width="291.4000000000001" height="43" rx="8" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.6"/>
+<text x="1543.3" y="1075" font-size="21" fill="#53E8DA" font-weight="600" text-anchor="middle">1.8 s</text>
+<path d="M1396.6 853L1396.6 1105" fill="none" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="99" y="1159" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">三项工具耗时合计 9.9 s，并发区间仅占 4.2 s。若其他条件不变，单独加速工具 B 不会缩短 8.0 s 的总耗时。</text>
+<text x="70" y="1261" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1238L115 1264" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1261" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">联合诊断</text>
+<text x="292" y="1260" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">诊断</text>
+<text x="1728" y="1260" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">先对齐任务范围、模型配置和输入规模</text>
+<rect x="70" y="1294" width="1660" height="385" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1295" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1333" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">观察现象</text>
+<text x="92" y="1394.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">开始等待时间长</text>
+<path d="M92 1419L1708 1419" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1459.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">缓存命中下降</text>
+<path d="M92 1484L1708 1484" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1524.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具耗时上升</text>
+<path d="M92 1549L1708 1549" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1589.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">调用次数增加</text>
+<path d="M92 1614L1708 1614" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1654.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">文件已生成仍未交付</text>
+<path d="M423 1304L423 1663" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="445" y="1333" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">先核对哪些证据</text>
+<text x="445" y="1394.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">附件准备、排队、模型首响应与首段文本</text>
+<text x="445" y="1459.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">对比相邻出站请求，定位首个变化位置</text>
+<text x="445" y="1524.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按时间轴核对重叠区间与原命令状态</text>
+<text x="445" y="1589.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">对照模型尝试、原操作与进程标识</text>
+<text x="445" y="1654.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">核对文件版本、读取结果与外部回执</text>
+<path d="M1035 1304L1035 1663" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1057" y="1333" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">进一步区分</text>
+<text x="1057" y="1394.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">准备耗时、模型等待和工具先行分别定位</text>
+<text x="1057" y="1459.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">权限或工具变更、历史收缩、服务端未命中</text>
+<text x="1057" y="1524.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">启动慢、执行慢、输出补收慢分别处理</text>
+<text x="1057" y="1589.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">区分模型重试、查询回执、重连和重新执行</text>
+<text x="1057" y="1654.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">分别定位保存、内容、交付绑定和发送状态</text>
+<text x="70" y="1748" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1725L115 1751" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1748" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">评测口径</text>
+<text x="292" y="1747" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">评估</text>
+<text x="1728" y="1747" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">建议指标  /  按任务类型与数据规模分组</text>
+<rect x="70" y="1781" width="1660" height="216" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="1827" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">推理成本</text>
+<text x="99" y="1872" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">计量齐全的请求按输入量加权</text>
+<text x="99" y="1910" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">缺失或冲突的计量单列</text>
+<text x="99" y="1948" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">同时观察单任务费用与成功率</text>
+<path d="M623.3333333333334 1804L623.3333333333334 1974" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="1827" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">执行可靠性</text>
+<text x="652.3333333333334" y="1872" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按原操作核对真实派发次数</text>
+<text x="652.3333333333334" y="1910" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">未知状态与明确失败分别统计</text>
+<text x="652.3333333333334" y="1948" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">恢复成功率注明可恢复样本范围</text>
+<path d="M1176.6666666666667 1804L1176.6666666666667 1974" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="1827" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">交付质量</text>
+<text x="1205.6666666666667" y="1872" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">对照原始要求核验首份交付物</text>
+<text x="1205.6666666666667" y="1910" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">反馈后修订单独计分</text>
+<text x="1205.6666666666667" y="1948" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">回归覆盖引用、权限与内容</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">测量校验</text>
+<text x="292" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">时间区间</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">分支重叠时计算区间并集</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">串行阶段与并行等待分开计时</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">计量缺失</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留缺失请求与覆盖率</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">禁止把未知值当作零命中</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">样本可比性</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">固定模型、输入规模与验收标准</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">同时报告失败样本和未确认项</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#FFC677" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">7.1  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.6 用量口径   ·   3.3 并发区间   ·   6.2 首次交付</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+name: "示例或实验改进"
+description: "提出一项范围明确、可以验收的工程改进"
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        尚未确定方案时，欢迎先从文档中的五个开放议题讨论取舍。
+        **这里的内容会公开。** 请用合成数据替换现场样本，省略账号、密钥、内部地址和个人路径。请勿上传原始日志、未脱敏截图或可利用的漏洞细节。
+  - type: textarea
+    id: case_scope
+    attributes:
+      label: "现有案例的缺口"
+      description: "哪个例子在什么情况下无法回答你的问题？"
+      placeholder: "多副本接管后，迟到的回执无法被新持有者核对。"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "建议修改的范围"
+      description: "写出改动位置、受影响的角色和仍需保留的约束。"
+      placeholder: "给合成实验增加只读观测，旧持有者仍无权修改任务终态。"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "如何验证"
+      description: "给出一个正常案例和一个应拒绝或保持未决的反例。"
+      placeholder: "同一操作的匹配记录可供复核。版本不同或读权撤销时，保持未确认，写入数不增加。"
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: "代价与替代方案"
+      description: "可补充对存储、权限边界、耗时或维护成本的影响。"
+      placeholder: "若只保留原服务的查询接口，需要多少额外查询预算？"
+    validations:
+      required: false

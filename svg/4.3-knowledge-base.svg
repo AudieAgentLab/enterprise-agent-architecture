@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">知识库检索与来源治理</title><desc id="desc">从文档导入到回答纠错，沿检索凭据追踪可见范围、原文和责任归属。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">知识库检索与来源治理</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">从文档导入到回答纠错，沿检索凭据追踪可见范围、原文和责任归属。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#53E8DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M4 12L20 5L36 12L20 19ZM4 20L20 27L36 20M4 28L20 35L36 28" fill="none" stroke="#53E8DA" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#53E8DA" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">4.3  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">库级授权与来源区分</text>
+<text x="449.5" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">访问范围</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">读取、绑定和维护分别授权</text>
+<rect x="70" y="348" width="1660" height="184" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="394" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">组织知识库</text>
+<text x="99" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按库划定受众和维护职责</text>
+<text x="99" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">整库绑定可经审批后生效</text>
+<path d="M485 371L485 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="514" y="394" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">个人知识库</text>
+<text x="514" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">本人管理原始文件与导入任务</text>
+<text x="514" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按指定范围发现和查询</text>
+<path d="M900 371L900 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="929" y="394" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">应用绑定</text>
+<text x="929" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按应用限定库或文档集合</text>
+<text x="929" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">检索受当前读取资格约束</text>
+<path d="M1315 371L1315 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1344" y="394" font-size="26" fill="#FFC677" font-weight="700" text-anchor="start">职责交接</text>
+<text x="1344" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">校验接收人、职责及配置版本</text>
+<text x="1344" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">交接保留历史提交人</text>
+<text x="70" y="598" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 575L115 601" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="598" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">文档导入与检索就绪</text>
+<text x="449.5" y="597" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">资料导入</text>
+<text x="1728" y="597" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">文件、解析任务、索引状态分别追踪</text>
+<rect x="70" y="632" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="683.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">原件登记</text>
+<text x="255" y="719.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">文件归属与来源标识</text>
+<rect x="500" y="632" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="685" y="683.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">异步导入</text>
+<text x="685" y="719.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">批次归属 · 逐文件回执</text>
+<path d="M444 687.5L493 687.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="632" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1115" y="683.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">解析与索引</text>
+<text x="1115" y="719.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">文本提取 · 图文识读</text>
+<path d="M874 687.5L923 687.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="632" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1545" y="683.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">检索验证</text>
+<text x="1545" y="719.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">目标查询 · 原文对照</text>
+<path d="M1304 687.5L1353 687.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="70" y="774" width="1660" height="223" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="820" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">导入请求已受理</text>
+<text x="99" y="865" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留文件引用与任务标识</text>
+<text x="99" y="903" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按原任务查询提交进度</text>
+<text x="99" y="941" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">缺少回执时避免重复导入</text>
+<path d="M623.3333333333334 797L623.3333333333334 974" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="820" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">解析状态已就绪</text>
+<text x="652.3333333333334" y="865" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">检查关键字段能否被检出</text>
+<text x="652.3333333333334" y="903" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">图像型文件单独验证识读结果</text>
+<text x="652.3333333333334" y="941" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留原图，支持回看</text>
+<path d="M1176.6666666666667 797L1176.6666666666667 974" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="820" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">检索命中可核对</text>
+<text x="1205.6666666666667" y="865" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">记录知识库、文档及可用片段标识</text>
+<text x="1205.6666666666667" y="903" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按当前读权回查命中文档</text>
+<text x="1205.6666666666667" y="941" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">分开记录遗漏和无权读取</text>
+<rect x="70" y="1024" width="1660" height="67" rx="12" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="98" y="1067" font-size="23" fill="#FFC677" font-weight="650" text-anchor="start">故障样例</text>
+<text x="304" y="1067" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">纯图文档可以显示解析完成，却查不到图中文字。用可定位的图内字段复查检索路径。</text>
+<text x="70" y="1159" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1136L115 1162" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1159" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">回答依据与冲突处理</text>
+<text x="449.5" y="1158" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">来源追溯</text>
+<text x="1728" y="1158" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">示例  /  不同来源对同一约束给出冲突描述</text>
+<rect x="70" y="1198" width="398" height="103" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="269" y="1245.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">组织文档</text>
+<text x="269" y="1281.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">适用范围 · 生效日期</text>
+<rect x="70" y="1342" width="398" height="103" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="269" y="1389.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">个人笔记</text>
+<text x="269" y="1425.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">经验记录 · 记录日期</text>
+<rect x="630" y="1270" width="411" height="103" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="835.5" y="1317.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">核对检索凭据</text>
+<text x="835.5" y="1353.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">按回答关联实际命中</text>
+<rect x="1206" y="1270" width="524" height="103" rx="12" fill="#362B24" stroke="#FFC677" stroke-width="1.8"/>
+<text x="1468" y="1317.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">按适用条件解释差异</text>
+<text x="1468" y="1353.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">注明来源和冲突，保留不确定项</text>
+<path d="M468 1249 H541 V1321 H622" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M468 1393 H541 V1321" fill="none" stroke="#B39BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p)"/>
+<path d="M1041 1321L1198 1321" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<rect x="70" y="1476" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="1519" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">取证粒度</text>
+<text x="304" y="1519" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">命中文档不等于采用全部片段。仅有库级证据时只定位到库，展示原件前复核读取权限。</text>
+<text x="70" y="1604" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1581L115 1607" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1604" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">纠错与文档版本治理</text>
+<text x="449.5" y="1603" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">复核</text>
+<text x="1728" y="1603" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">组织文档与个人文件采用不同的更新路径</text>
+<rect x="70" y="1635" width="1660" height="375" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1636" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1674" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">路径</text>
+<text x="92" y="1734.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">组织资料纠错</text>
+<path d="M92 1758L1708 1758" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1797.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">定期复核</text>
+<path d="M92 1821L1708 1821" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1860.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">受控换版</text>
+<path d="M92 1884L1708 1884" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1923.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">个人文件更新</text>
+<path d="M92 1947L1708 1947" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1986.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">提交结果不明</text>
+<path d="M357 1645L357 1994" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="379" y="1674" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">前置条件</text>
+<text x="379" y="1734.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">服务端复核回答来源与当前访问资格</text>
+<text x="379" y="1797.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按库设置周期，记录有效性依据</text>
+<text x="379" y="1860.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">独立连接、明确启用、候选版解析就绪</text>
+<text x="379" y="1923.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">核实本人命中、文件归属和现有引用</text>
+<text x="379" y="1986.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留原任务标识和各文件回执</text>
+<path d="M985 1645L985 1994" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1007" y="1674" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">状态与恢复</text>
+<text x="1007" y="1734.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按库或文档分派负责人，提交人可复核或重开</text>
+<text x="1007" y="1797.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留责任人与版本变更，复核不改变受众</text>
+<text x="1007" y="1860.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">审核后切换生效版本，保留旧版与恢复路径</text>
+<text x="1007" y="1923.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">新文件独立导入，删除旧文件需另行确认</text>
+<text x="1007" y="1986.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">核对已有记录，单独报告未确认文件</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">治理验证</text>
+<text x="292" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">来源撤权</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">回答生成后撤销访问权</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">再次查看时禁止回读原件</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">版本隔离</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">候选版尚未生效</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">可检索范围仍以生效版本为准</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">同名文档</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">两个库出现同名文件</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按库与文档标识定位来源</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">4.3  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.1 来源回读   ·   4.1 记忆作用域   ·   4.4 知识库管理</text>
+</g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1210" viewBox="0 0 1600 1210" role="img" aria-labelledby="context-budget-title context-budget-desc">
+  <title id="context-budget-title">2.2　单会话超限与上下文压缩算法</title>
+  <desc id="context-budget-desc">输入构建先核对来源，单独试算当前任务，只有允许回读且能节约容量的材料可以外置。旧图成为必要证据后，重新计算发送条件。</desc>
+  <defs>
+    <marker id="context-budget-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="context-budget-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="context-budget-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="context-budget-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1210" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　先算当前任务，再装入历史</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">应用侧构建 · 合成容量单位</text>
+    <rect x="27" y="138" width="354" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="204" y="190" font-size="29" font-weight="500" fill="#80bfff">沿用上次引用</text>
+    <text x="204" y="234" font-size="32" font-weight="600" fill="#edf6ff">检查来源读权</text>
+    <path d="M382 201H552" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-b)"/>
+    <rect x="425" y="142" width="84" height="46" rx="9" fill="#081528"/>
+    <text x="467" y="175" font-size="28" font-weight="600" fill="#80bfff">有效</text>
+    <rect x="559" y="138" width="406" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="762" y="190" font-size="29" font-weight="500" fill="#80bfff">契约 + 目标 + 证据 + 输出</text>
+    <text x="762" y="234" font-size="32" font-weight="600" fill="#edf6ff">暂不带入旧历史</text>
+    <path d="M966 201H1140" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-b)"/>
+    <path d="M1355 109 l207 92 -207 92 -207 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="1355" y="212" font-size="32" font-weight="600" fill="#edf6ff">超过上限？</text>
+    <path d="M204 265V375" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-g)"/>
+    <rect x="237" y="298" width="84" height="46" rx="9" fill="#081528"/>
+    <text x="279" y="331" font-size="28" font-weight="600" fill="#ffc477">撤权</text>
+    <rect x="27" y="381" width="354" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="204" y="437" font-size="32" font-weight="600" fill="#ffc477">报告权限变化</text>
+    <path d="M1355 294V364" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-p)"/>
+    <rect x="1384" y="302" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="1411" y="335" font-size="28" font-weight="600" fill="#bba1ff">是</text>
+    <rect x="1145" y="371" width="420" height="126" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="1355" y="423" font-size="29" font-weight="500" fill="#bba1ff">可回读且能节省容量</text>
+    <text x="1355" y="467" font-size="32" font-weight="600" fill="#edf6ff">正文换成版本引用</text>
+    <path d="M1144 434H1000" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-p)"/>
+    <path d="M764 342 l230 92 -230 92 -230 -92Z" fill="#252447" stroke="#bba1ff" stroke-width="3" stroke-linejoin="round"/>
+    <text x="764" y="445" font-size="32" font-weight="600" fill="#edf6ff">仍然超限？</text>
+    <path d="M536 434H466V635H387" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-g)"/>
+    <rect x="441" y="498" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="468" y="531" font-size="28" font-weight="600" fill="#ffc477">是</text>
+    <rect x="27" y="590" width="354" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="204" y="646" font-size="32" font-weight="600" fill="#ffc477">保留缺口并停发</text>
+    <path d="M764 527V613" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-t)"/>
+    <rect x="798" y="544" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="825" y="577" font-size="28" font-weight="600" fill="#53e5d0">否</text>
+    <rect x="547" y="620" width="434" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="764" y="672" font-size="29" font-weight="500" fill="#53e5d0">遇到权限或容量边界就停</text>
+    <text x="764" y="716" font-size="32" font-weight="600" fill="#edf6ff">按组试放近期历史</text>
+    <path d="M1562 201H1585V551H949V613" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-t)"/>
+    <rect x="1102" y="527" width="204" height="46" rx="9" fill="#081528"/>
+    <text x="1204" y="560" font-size="28" font-weight="600" fill="#53e5d0">否，保留正文</text>
+    <path d="M982 683H1135" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-t)"/>
+    <rect x="1142" y="620" width="426" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1355" y="672" font-size="29" font-weight="500" fill="#53e5d0">按原顺序构建请求</text>
+    <text x="1355" y="716" font-size="32" font-weight="600" fill="#edf6ff">保存起点与引用</text>
+    <path d="M22 800H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="858" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　同一张图片，何时必须重新展开</text>
+    <text x="1572" y="858" fill="#abc5e0" text-anchor="end" font-size="28">补图时再次核对原版本与访问权</text>
+    <rect x="24" y="968" width="378" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="213" y="1020" font-size="29" font-weight="500" fill="#80bfff">表格与图片均可引用</text>
+    <text x="213" y="1064" font-size="32" font-weight="600" fill="#edf6ff">请求占用 68</text>
+    <path d="M404 1031H591" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-b)"/>
+    <rect x="429" y="966" width="144" height="46" rx="9" fill="#081528"/>
+    <text x="501" y="999" font-size="28" font-weight="600" fill="#80bfff">要求核图</text>
+    <rect x="598" y="968" width="440" height="126" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="818" y="1020" font-size="29" font-weight="500" fill="#bba1ff">恢复 I7-v2 的原始像素</text>
+    <text x="818" y="1064" font-size="32" font-weight="600" fill="#edf6ff">需要 112</text>
+    <path d="M1039 1031H1126V955H1211" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-t)"/>
+    <path d="M1126 1031V1114H1211" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#context-budget-g)"/>
+    <rect x="1218" y="910" width="344" height="90" rx="45" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1390" y="966" font-size="32" font-weight="600" fill="#53e5d0">上限 120 · 发送</text>
+    <rect x="1218" y="1069" width="344" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1390" y="1125" font-size="32" font-weight="600" fill="#ffc477">上限 100 · 暂停</text>
+  </g>
+</svg>

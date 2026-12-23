@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="610" viewBox="0 0 1600 610" role="img" aria-labelledby="loop-title loop-desc">
+  <title id="loop-title">从用户请求到模型答复</title>
+  <desc id="loop-desc">以表格汇总为例。模型可以直接答复，也可以请求计算。运行时复核授权和预算，沙箱读取获准的完整原件，执行回执回到模型输入。</desc>
+  <defs>
+    <marker id="loop-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="loop-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="loop-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="loop-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="610" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <rect x="41" y="103" width="210" height="90" rx="45" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="146" y="159" font-size="32" font-weight="600" fill="#80bfff">用户提问</text>
+    <path d="M252 148H326" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-b)"/>
+    <rect x="331" y="85" width="244" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="453" y="137" font-size="26" font-weight="500" fill="#80bfff">Agent Harness</text>
+    <text x="453" y="181" font-size="32" font-weight="600" fill="#edf6ff">组装上下文</text>
+    <path d="M576 148H654" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-b)"/>
+    <rect x="659" y="103" width="198" height="90" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="758" y="159" font-size="32" font-weight="600" fill="#edf6ff">模型推理</text>
+    <path d="M858 148H920" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-b)"/>
+    <path d="M1088 56 l161 92 -161 92 -161 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="1088" y="159" font-size="32" font-weight="600" fill="#edf6ff">需要计算？</text>
+    <path d="M1250 148H1325" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-t)"/>
+    <text x="1286" y="124" font-size="27" font-weight="600" fill="#53e5d0">否</text>
+    <rect x="1329" y="103" width="218" height="90" rx="45" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1438" y="159" font-size="32" font-weight="600" fill="#53e5d0">返回答复</text>
+    <path d="M1088 241V334" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-t)"/>
+    <text x="1121" y="297" font-size="27" font-weight="600" fill="#53e5d0">是</text>
+    <rect x="959" y="339" width="258" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1088" y="391" font-size="26" font-weight="500" fill="#53e5d0">Agent Runtime</text>
+    <text x="1088" y="435" font-size="32" font-weight="600" fill="#edf6ff">核对权限与预算</text>
+    <path d="M1218 402H1320" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-g)"/>
+    <text x="1268" y="378" font-size="27" font-weight="600" fill="#ffc477">不足</text>
+    <rect x="1325" y="357" width="226" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1438" y="413" font-size="32" font-weight="600" fill="#ffc477">说明缺口</text>
+    <path d="M958 402H883" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-t)"/>
+    <text x="920" y="378" font-size="27" font-weight="600" fill="#53e5d0">通过</text>
+    <rect x="638" y="339" width="240" height="126" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="758" y="391" font-size="26" font-weight="500" fill="#bba1ff">Sandbox</text>
+    <text x="758" y="435" font-size="32" font-weight="600" fill="#edf6ff">运行脚本</text>
+    <path d="M637 402H579" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-p)"/>
+    <rect x="331" y="357" width="244" height="90" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="453" y="413" font-size="32" font-weight="600" fill="#edf6ff">记录回执</text>
+    <path d="M453 356V216" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-p)"/>
+    <text x="332" y="291" font-size="27" font-weight="600" fill="#bba1ff">带回结果或错误</text>
+    <path d="M758 535V471" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#loop-p)" stroke-dasharray="11 8"/>
+    <text x="758" y="575" font-size="28" font-weight="600" fill="#bba1ff">按版本读取原件  S2-v3</text>
+  </g>
+</svg>

@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">模型前缀缓存与失效诊断</title><desc id="desc">先定位最终请求的首个差异，再用供应商计量验证复用效果。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">模型前缀缓存与失效诊断</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">先定位最终请求的首个差异，再用供应商计量验证复用效果。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#53E8DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M8 8H32V32H8ZM15 15H25V25H15ZM14 3V8M26 3V8M14 32V37M26 32V37M3 14H8M3 26H8M32 14H37M32 26H37" fill="none" stroke="#53E8DA" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#53E8DA" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">2.6  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">最终请求与实际计量</text>
+<text x="449.5" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">请求路径</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">以每次实际模型调用为单位，保留阶段和尝试编号</text>
+<rect x="70" y="356" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="407.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">构建请求</text>
+<text x="255" y="443.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">历史与当前工具契约</text>
+<rect x="500" y="356" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="685" y="407.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">协议适配</text>
+<text x="685" y="443.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">模型、参数与序列化</text>
+<path d="M444 411.5L493 411.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="356" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1115" y="407.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">模型服务</text>
+<text x="1115" y="443.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">前缀复用与新推理</text>
+<path d="M874 411.5L923 411.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="356" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1545" y="407.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">用量归一化</text>
+<text x="1545" y="443.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">保留原始 usage</text>
+<path d="M1304 411.5L1353 411.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="70" y="545" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 522L115 548" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="545" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">请求结构差异定位</text>
+<text x="449.5" y="544" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">前缀差异</text>
+<text x="1728" y="544" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">同一模型与配置下的逻辑顺序示例，块宽不代表 Token 数</text>
+<rect x="70" y="584" width="1660" height="491" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="108" y="695" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">对照请求</text>
+<rect x="292" y="662" width="183" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="383.5" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">系统指令</text>
+<rect x="484" y="662" width="204" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="586" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">工具定义 A</text>
+<rect x="697" y="662" width="178" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="786" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">历史问答</text>
+<rect x="884" y="662" width="185" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="976.5" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">请求正文</text>
+<rect x="1078" y="662" width="153" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="1154.5" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">调用 1</text>
+<rect x="1240" y="662" width="153" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="1316.5" y="694" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">回执 1</text>
+<text x="108" y="761" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">仅追加</text>
+<rect x="292" y="728" width="183" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="383.5" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">系统指令</text>
+<rect x="484" y="728" width="204" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="586" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">工具定义 A</text>
+<rect x="697" y="728" width="178" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="786" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">历史问答</text>
+<rect x="884" y="728" width="185" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="976.5" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">请求正文</text>
+<rect x="1078" y="728" width="153" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="1154.5" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">调用 1</text>
+<rect x="1240" y="728" width="153" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="1316.5" y="760" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">回执 1</text>
+<rect x="1402" y="728" width="153" height="48" rx="7" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="1478.5" y="760" font-size="21" fill="#78B7FF" font-weight="500" text-anchor="middle">调用 2</text>
+<rect x="1564" y="728" width="153" height="48" rx="7" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="1640.5" y="760" font-size="21" fill="#78B7FF" font-weight="500" text-anchor="middle">回执 2</text>
+<text x="108" y="827" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具变更</text>
+<rect x="292" y="794" width="183" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="383.5" y="826" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">系统指令</text>
+<rect x="484" y="794" width="204" height="48" rx="7" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="586" y="826" font-size="21" fill="#FFC677" font-weight="500" text-anchor="middle">工具定义 B</text>
+<rect x="697" y="794" width="178" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="786" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">历史问答</text>
+<rect x="884" y="794" width="185" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="976.5" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">请求正文</text>
+<rect x="1078" y="794" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1154.5" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 1</text>
+<rect x="1240" y="794" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1316.5" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 1</text>
+<rect x="1402" y="794" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1478.5" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 2</text>
+<rect x="1564" y="794" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1640.5" y="826" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 2</text>
+<path d="M480 790L480 847" fill="none" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="108" y="893" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">重写历史</text>
+<rect x="292" y="860" width="183" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="383.5" y="892" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">系统指令</text>
+<rect x="484" y="860" width="204" height="48" rx="7" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="586" y="892" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="middle">工具定义 A</text>
+<rect x="697" y="860" width="178" height="48" rx="7" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="786" y="892" font-size="21" fill="#FFC677" font-weight="500" text-anchor="middle">改写问答</text>
+<rect x="884" y="860" width="185" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="976.5" y="892" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">请求正文</text>
+<rect x="1078" y="860" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1154.5" y="892" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 1</text>
+<rect x="1240" y="860" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1316.5" y="892" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 1</text>
+<rect x="1402" y="860" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1478.5" y="892" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 2</text>
+<rect x="1564" y="860" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1640.5" y="892" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 2</text>
+<path d="M693 856L693 913" fill="none" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="108" y="959" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">前置时间戳</text>
+<rect x="292" y="926" width="183" height="48" rx="7" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="383.5" y="958" font-size="21" fill="#FFC677" font-weight="500" text-anchor="middle">指令 + 时间</text>
+<rect x="484" y="926" width="204" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="586" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">工具定义 A</text>
+<rect x="697" y="926" width="178" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="786" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">历史问答</text>
+<rect x="884" y="926" width="185" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="976.5" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">请求正文</text>
+<rect x="1078" y="926" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1154.5" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 1</text>
+<rect x="1240" y="926" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1316.5" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 1</text>
+<rect x="1402" y="926" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1478.5" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">调用 2</text>
+<rect x="1564" y="926" width="153" height="48" rx="7" fill="#192C42" stroke="none" stroke-width="1"/>
+<text x="1640.5" y="958" font-size="21" fill="#C8D3DF" font-weight="500" text-anchor="middle">回执 2</text>
+<path d="M288 922L288 979" fill="none" stroke="#FFC677" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<circle cx="109" cy="621" r="6" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<text x="128" y="629" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">相同前缀</text>
+<circle cx="352" cy="621" r="6" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<text x="371" y="629" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">追加内容</text>
+<circle cx="594" cy="621" r="6" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<text x="613" y="629" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">首个差异</text>
+<circle cx="844" cy="621" r="6" fill="#9EB5CE" stroke="none" stroke-width="1.5"/>
+<text x="863" y="629" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">差异之后，不能凭文本相同认定复用</text>
+<path d="M105 993L1694 993" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="1040" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">客户端可定位请求结构的差异。实际分词、缓存命中范围和计费结果以模型服务的计量为准。</text>
+<text x="70" y="1143" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1120L115 1146" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1143" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">前缀变化与复用策略</text>
+<text x="455" y="1142" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">变更管理</text>
+<text x="1728" y="1142" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按实际调用核对消息、工具、模型与参数</text>
+<rect x="70" y="1180" width="1660" height="209" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="1226" font-size="26" fill="#FFC677" font-weight="700" text-anchor="start">可避免的变化</text>
+<text x="99" y="1271" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">工具集合未变但顺序改变</text>
+<text x="99" y="1309" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">时间戳进入固定头部</text>
+<text x="99" y="1347" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">已发送的历史被重新包装</text>
+<path d="M623.3333333333334 1203L623.3333333333334 1366" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="1226" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">必要变化</text>
+<text x="652.3333333333334" y="1271" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">访问权限撤销、工具定义更新</text>
+<text x="652.3333333333334" y="1309" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">移除临时图片、缩减历史窗口</text>
+<text x="652.3333333333334" y="1347" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">模型或阶段发生切换</text>
+<path d="M1176.6666666666667 1203L1176.6666666666667 1366" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="1226" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">阶段内复用</text>
+<text x="1205.6666666666667" y="1271" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按授权与阶段复用固定说明</text>
+<text x="1205.6666666666667" y="1309" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">动态信息随首次传入的请求保存</text>
+<text x="1205.6666666666667" y="1347" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">撤权优先于缓存命中率</text>
+<text x="70" y="1451" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1428L115 1454" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1451" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">计量口径与一致性</text>
+<text x="418" y="1450" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">用量换算</text>
+<text x="1728" y="1450" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">在 SDK 转换前保留原始计数，按实际请求汇总</text>
+<rect x="70" y="1485" width="1660" height="252" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1486" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1524" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">计量证据</text>
+<text x="92" y="1585" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">标准或供应商命中字段</text>
+<path d="M92 1609L1708 1609" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1649" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">只有未命中量和总输入</text>
+<path d="M92 1673L1708 1673" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1713" font-size="22" fill="#EFF7FF" font-weight="600" text-anchor="start">冲突、越界或未上报</text>
+<path d="M523 1495L523 1721" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="545" y="1524" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">处理方法</text>
+<text x="545" y="1585" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">检查非负整数、总量与字段一致性</text>
+<text x="545" y="1649" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">仅在同一口径且未命中不超过总量时推算</text>
+<text x="545" y="1713" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">保留不可用状态，单列覆盖情况</text>
+<path d="M1133 1495L1133 1721" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1155" y="1524" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">输出语义</text>
+<text x="1155" y="1585" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">命中量为 0 表示已计量且无命中</text>
+<text x="1155" y="1649" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">命中量 = 总输入 − 未命中量</text>
+<text x="1155" y="1713" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">计量缺失的请求不参与加权计算</text>
+<rect x="70" y="1774" width="1660" height="252" rx="16" fill="#0D2434" stroke="#27505E" stroke-width="1.8"/>
+<text x="105" y="1823" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">加权命中率</text>
+<text x="318" y="1823" font-size="24" fill="#EFF7FF" font-weight="500" text-anchor="start">同一组计量完整的请求，累计命中输入 Token ÷ 累计输入 Token</text>
+<text x="110" y="1887" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">请求 A</text>
+<rect x="232" y="1862" width="826" height="31" rx="5" fill="#355378" stroke="none" stroke-width="1"/>
+<rect x="232" y="1862" width="743.4" height="31" rx="4" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<text x="1091" y="1886" font-size="21" fill="#EFF7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">900 / 1000</text>
+<text x="110" y="1949" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">请求 B</text>
+<rect x="232" y="1924" width="82.6" height="31" rx="5" fill="#355378" stroke="none" stroke-width="1"/>
+<rect x="232" y="1924" width="8.26" height="31" rx="4" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<text x="1091" y="1948" font-size="21" fill="#EFF7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">10 / 100</text>
+<path d="M1297 1847L1297 1986" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1513" y="1912" font-size="49" fill="#53E8DA" font-weight="700" text-anchor="middle">82.73%</text>
+<text x="1513" y="1956" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="middle">910 ÷ 1,100</text>
+<text x="1513" y="1990" font-size="19" fill="#9EB5CE" font-weight="400" text-anchor="middle">合成样本 · 非简单平均</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">诊断对照</text>
+<text x="292" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">单个请求内的相邻调用</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">逐项比对角色、正文与工具定义</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">标记首个差异及共同前缀</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">不同请求的相同执行阶段</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">固定模型与工具，记录请求间隔</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">区分图片移除和历史窗口收缩</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">性能与费用</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">对照首字延迟、费用和成品质量</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">高命中率本身不能证明整体提速</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">2.6  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.1 历史窗口   ·   4.2 工具定义   ·   7.1 用量与耗时</text>
+</g>
+</svg>

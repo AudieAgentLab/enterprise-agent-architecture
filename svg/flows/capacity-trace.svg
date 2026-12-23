@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" role="img" aria-labelledby="capacity-trace-title capacity-trace-desc">
+  <title id="capacity-trace-title">7.2　并发容量与资源成本</title>
+  <desc id="capacity-trace-desc">以同样 36 个任务比较到达时序与占用时长。每格一项任务，分别记录已完成、执行中、仍排队、已拒绝。按所有消耗计算一次交付成本。</desc>
+  <defs>
+    <marker id="capacity-trace-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="capacity-trace-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="capacity-trace-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="capacity-trace-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1180" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　到达时序 × 沙箱占用时长</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">8 个执行槽 · 8 个排队位 · 24 个时间步</text>
+    <rect x="327" y="114" width="31" height="31" rx="5" fill="#53e5d0"/>
+    <text x="432" y="141" font-size="29" font-weight="600" fill="#edf6ff">已完成</text>
+    <rect x="606" y="114" width="31" height="31" rx="5" fill="#80bfff"/>
+    <text x="711" y="141" font-size="29" font-weight="600" fill="#edf6ff">执行中</text>
+    <rect x="888" y="114" width="31" height="31" rx="5" fill="#bba1ff"/>
+    <text x="993" y="141" font-size="29" font-weight="600" fill="#edf6ff">排队中</text>
+    <rect x="1162" y="114" width="31" height="31" rx="5" fill="#ffc477"/>
+    <text x="1267" y="141" font-size="29" font-weight="600" fill="#edf6ff">已拒绝</text>
+    <text x="135" y="233" font-size="31" font-weight="600" fill="#edf6ff">平稳 · 4 步</text>
+    <rect x="259" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="287" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="315" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="343" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="371" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="399" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="427" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="455" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="483" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="511" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="539" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="567" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="595" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="623" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="651" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="679" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="707" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="735" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="763" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="791" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="819" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="847" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="875" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="903" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="931" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="959" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="987" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1015" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1043" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1071" y="195" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1099" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="1127" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="1155" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="1183" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="1211" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="1239" y="195" width="23" height="56" rx="4" fill="#80bfff"/>
+    <text x="1425" y="233" font-size="30" font-weight="600" fill="#abc5e0">30 / 6 / 0 / 0</text>
+    <text x="135" y="348" font-size="31" font-weight="600" fill="#edf6ff">突发 · 4 步</text>
+    <rect x="259" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="287" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="315" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="343" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="371" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="399" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="427" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="455" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="483" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="511" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="539" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="567" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="595" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="623" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="651" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="679" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="707" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="735" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="763" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="791" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="819" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="847" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="875" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="903" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="931" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="959" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="987" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1015" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1043" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1071" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1099" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1127" y="310" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="1155" y="310" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1183" y="310" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1211" y="310" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1239" y="310" width="23" height="56" rx="4" fill="#ffc477"/>
+    <text x="1425" y="348" font-size="30" font-weight="600" fill="#abc5e0">32 / 0 / 0 / 4</text>
+    <text x="135" y="463" font-size="31" font-weight="600" fill="#edf6ff">平稳 · 8 步</text>
+    <rect x="259" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="287" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="315" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="343" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="371" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="399" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="427" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="455" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="483" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="511" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="539" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="567" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="595" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="623" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="651" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="679" y="425" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="707" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="735" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="763" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="791" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="819" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="847" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="875" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="903" y="425" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="931" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="959" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="987" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1015" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1043" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1071" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1099" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1127" y="425" width="23" height="56" rx="4" fill="#bba1ff"/>
+    <rect x="1155" y="425" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1183" y="425" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1211" y="425" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1239" y="425" width="23" height="56" rx="4" fill="#ffc477"/>
+    <text x="1425" y="463" font-size="30" font-weight="600" fill="#abc5e0">16 / 8 / 8 / 4</text>
+    <text x="135" y="578" font-size="31" font-weight="600" fill="#edf6ff">突发 · 8 步</text>
+    <rect x="259" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="287" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="315" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="343" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="371" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="399" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="427" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="455" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="483" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="511" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="539" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="567" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="595" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="623" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="651" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="679" y="540" width="23" height="56" rx="4" fill="#53e5d0"/>
+    <rect x="707" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="735" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="763" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="791" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="819" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="847" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="875" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="903" y="540" width="23" height="56" rx="4" fill="#80bfff"/>
+    <rect x="931" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="959" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="987" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1015" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1043" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1071" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1099" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1127" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1155" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1183" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1211" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <rect x="1239" y="540" width="23" height="56" rx="4" fill="#ffc477"/>
+    <text x="1425" y="578" font-size="30" font-weight="600" fill="#abc5e0">16 / 8 / 0 / 12</text>
+    <text x="800" y="687" font-size="29" font-weight="400" fill="#abc5e0">每格 1 项。平稳组每步交替到达 2、1 项，突发组在第 0 和第 12 步各到达 18 项。</text>
+    <path d="M22 751H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="809" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　把失败消耗计入交付成本</text>
+    <text x="1572" y="809" fill="#abc5e0" text-anchor="end" font-size="28">单独计费示例 · 合成单位</text>
+    <rect x="27" y="868" width="430" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="242" y="920" font-size="29" font-weight="500" fill="#53e5d0">成功尝试</text>
+    <text x="242" y="964" font-size="32" font-weight="600" fill="#edf6ff">1,752</text>
+    <rect x="27" y="1027" width="430" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="242" y="1079" font-size="29" font-weight="500" fill="#ffc477">失败尝试</text>
+    <text x="242" y="1123" font-size="32" font-weight="600" fill="#edf6ff">390</text>
+    <path d="M459 931H542V1010H628" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#capacity-trace-t)"/>
+    <path d="M459 1090H542V1010H628" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#capacity-trace-g)"/>
+    <rect x="635" y="947" width="362" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="816" y="999" font-size="29" font-weight="500" fill="#80bfff">全部尝试的开销</text>
+    <text x="816" y="1043" font-size="32" font-weight="600" fill="#edf6ff">2,142</text>
+    <path d="M1000 1010H1180" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#capacity-trace-b)"/>
+    <rect x="1031" y="943" width="122" height="46" rx="9" fill="#081528"/>
+    <text x="1092" y="976" font-size="28" font-weight="600" fill="#80bfff">÷ 1 份</text>
+    <rect x="1186" y="947" width="392" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1382" y="999" font-size="29" font-weight="500" fill="#53e5d0">每份成功交付的成本</text>
+    <text x="1382" y="1043" font-size="32" font-weight="600" fill="#edf6ff">2,142</text>
+  </g>
+</svg>

@@ -1,0 +1,475 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">上下文生命周期与按需回读</title><desc id="desc">完整历史保存在档案中，模型按容量与授权范围读取所需内容。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#78B7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">上下文生命周期与按需回读</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">平台自行管理档案、预算与请求压缩，接入 DeepSeek 时不调用厂商压缩服务。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M4 12L20 5L36 12L20 19ZM4 20L20 27L36 20M4 28L20 35L36 28" fill="none" stroke="#78B7FF" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#78B7FF" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">2.1  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">从历史记录到模型输入</text>
+<text x="481" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">输入构建</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">输入窗口决定模型请求中自动包含的内容</text>
+<rect x="70" y="358" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">原始档案</text>
+<text x="255" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">消息 · 回执 · 文件</text>
+<rect x="500" y="358" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="685" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">历史窗口</text>
+<text x="685" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">按来源标识去重与分组</text>
+<path d="M444 413.5L493 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="358" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1115" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">容量控制</text>
+<text x="1115" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">计入请求正文与工具定义</text>
+<path d="M874 413.5L923 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="358" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1545" y="409.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">模型请求</text>
+<text x="1545" y="445.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">角色 · 原文 · 顺序</text>
+<path d="M1304 413.5L1353 413.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1548 470V511H255V476" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<rect x="551" y="484" width="705" height="50" rx="10" fill="#0C2034" stroke="none" stroke-width="1"/>
+<text x="903" y="517" font-size="23" fill="#53E8DA" font-weight="400" text-anchor="middle">追加新消息和回执，保存窗口起点与来源关联</text>
+<text x="70" y="601" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 578L115 604" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="601" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">弹性历史窗口</text>
+<text x="355" y="600" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">历史窗口</text>
+<text x="1728" y="600" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按已完成的用户请求分组。任务内多次工具回执增加输入量，不增加历史组数。</text>
+<rect x="70" y="638" width="1660" height="428" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="105" y="727" font-size="23" fill="#EFF7FF" font-weight="500" text-anchor="start">历史 30 组</text>
+<rect x="319" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="341.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="364.2" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="386.8" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="409.4" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="432" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="454.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="477.20000000000005" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="499.8" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="522.4" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="545" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="567.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="590.2" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="612.8" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="635.4000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="658" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="680.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="703.2" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="725.8" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="748.4000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="771" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="793.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="816.2" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="838.8000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="861.4000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="884" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="906.6" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="929.2" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="951.8000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="974.4000000000001" y="703" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="997" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1019.6" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1042.2" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1064.8000000000002" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1087.4" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1110" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1132.6" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1155.2" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1177.8000000000002" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1200.4" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1223" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1245.6" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1268.2" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1290.8000000000002" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1313.4" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1336" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1358.6000000000001" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1381.2" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1403.8000000000002" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1426.4" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1449" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1471.6000000000001" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1494.2" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1516.8000000000002" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1539.4" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1562" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1584.6000000000001" y="703" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<text x="1690" y="727" font-size="22" fill="#53E8DA" font-weight="600" text-anchor="end">30 组</text>
+<text x="105" y="784" font-size="23" fill="#EFF7FF" font-weight="500" text-anchor="start">历史 31 组</text>
+<rect x="319" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="341.6" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="364.2" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="386.8" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="409.4" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="432" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="454.6" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="477.20000000000005" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="499.8" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="522.4" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="545" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="567.6" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="590.2" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="612.8" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="635.4000000000001" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="658" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="680.6" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="703.2" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="725.8" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="748.4000000000001" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="771" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="793.6" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="816.2" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="838.8000000000001" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="861.4000000000001" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="884" y="760" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="906.6" y="760" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="929.2" y="760" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="951.8000000000001" y="760" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="974.4000000000001" y="760" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="997" y="760" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1019.6" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1042.2" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1064.8000000000002" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1087.4" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1110" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1132.6" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1155.2" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1177.8000000000002" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1200.4" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1223" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1245.6" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1268.2" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1290.8000000000002" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1313.4" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1336" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1358.6000000000001" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1381.2" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1403.8000000000002" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1426.4" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1449" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1471.6000000000001" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1494.2" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1516.8000000000002" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1539.4" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1562" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1584.6000000000001" y="760" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<text x="1690" y="784" font-size="22" fill="#53E8DA" font-weight="600" text-anchor="end">5 组</text>
+<text x="105" y="841" font-size="23" fill="#EFF7FF" font-weight="500" text-anchor="start">历史 40 组</text>
+<rect x="319" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="341.6" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="364.2" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="386.8" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="409.4" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="432" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="454.6" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="477.20000000000005" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="499.8" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="522.4" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="545" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="567.6" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="590.2" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="612.8" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="635.4000000000001" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="658" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="680.6" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="703.2" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="725.8" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="748.4000000000001" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="771" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="793.6" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="816.2" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="838.8000000000001" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="861.4000000000001" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="884" y="817" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="906.6" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="929.2" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="951.8000000000001" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="974.4000000000001" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="997" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1019.6" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1042.2" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1064.8000000000002" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1087.4" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1110" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1132.6" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1155.2" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1177.8000000000002" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1200.4" y="817" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1223" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1245.6" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1268.2" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1290.8000000000002" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1313.4" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1336" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1358.6000000000001" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1381.2" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1403.8000000000002" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1426.4" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1449" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1471.6000000000001" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1494.2" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1516.8000000000002" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1539.4" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1562" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<rect x="1584.6000000000001" y="817" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<text x="1690" y="841" font-size="22" fill="#53E8DA" font-weight="600" text-anchor="end">14 组</text>
+<text x="105" y="898" font-size="23" fill="#EFF7FF" font-weight="500" text-anchor="start">历史 56 组</text>
+<rect x="319" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="341.6" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="364.2" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="386.8" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="409.4" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="432" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="454.6" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="477.20000000000005" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="499.8" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="522.4" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="545" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="567.6" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="590.2" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="612.8" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="635.4000000000001" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="658" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="680.6" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="703.2" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="725.8" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="748.4000000000001" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="771" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="793.6" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="816.2" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="838.8000000000001" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="861.4000000000001" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="884" y="874" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="906.6" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="929.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="951.8000000000001" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="974.4000000000001" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="997" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1019.6" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1042.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1064.8000000000002" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1087.4" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1110" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1132.6" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1155.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1177.8000000000002" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1200.4" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1223" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1245.6" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1268.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1290.8000000000002" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1313.4" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1336" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1358.6000000000001" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1381.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1403.8000000000002" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1426.4" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1449" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1471.6000000000001" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1494.2" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1516.8000000000002" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1539.4" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1562" y="874" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1584.6000000000001" y="874" width="18.5" height="29" rx="3" fill="#1A3045" stroke="none" stroke-width="1"/>
+<text x="1690" y="898" font-size="22" fill="#53E8DA" font-weight="600" text-anchor="end">30 组</text>
+<text x="105" y="955" font-size="23" fill="#EFF7FF" font-weight="500" text-anchor="start">历史 57 组</text>
+<rect x="319" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="341.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="364.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="386.8" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="409.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="432" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="454.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="477.20000000000005" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="499.8" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="522.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="545" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="567.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="590.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="612.8" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="635.4000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="658" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="680.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="703.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="725.8" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="748.4000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="771" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="793.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="816.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="838.8000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="861.4000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="884" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="906.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="929.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="951.8000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="974.4000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="997" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1019.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1042.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1064.8000000000002" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1087.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1110" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1132.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1155.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1177.8000000000002" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1200.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1223" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1245.6" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1268.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1290.8000000000002" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1313.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1336" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1358.6000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1381.2" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1403.8000000000002" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1426.4" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1449" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1471.6000000000001" y="931" width="18.5" height="29" rx="3" fill="#47607C" stroke="none" stroke-width="1"/>
+<rect x="1494.2" y="931" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1516.8000000000002" y="931" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1539.4" y="931" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1562" y="931" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<rect x="1584.6000000000001" y="931" width="18.5" height="29" rx="3" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<text x="1690" y="955" font-size="22" fill="#53E8DA" font-weight="600" text-anchor="end">5 组</text>
+<text x="328" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">1</text>
+<text x="531.4" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">10</text>
+<text x="757.4000000000001" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">20</text>
+<text x="915.6" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">27</text>
+<text x="983.4000000000001" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">30</text>
+<text x="1209.4" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">40</text>
+<text x="1435.4" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">50</text>
+<text x="1503.2" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">53</text>
+<text x="1593.6000000000001" y="681" font-size="18" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">57</text>
+<path d="M904.6 692L904.6 970" fill="none" stroke="#FFC677" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M1492.2 692L1492.2 970" fill="none" stroke="#FFC677" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="102" y="1004" width="21" height="21" rx="4" fill="#47607C" stroke="none" stroke-width="1"/>
+<text x="135" y="1024" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">可按权限回读</text>
+<rect x="354" y="1004" width="21" height="21" rx="4" fill="#53E8DA" stroke="none" stroke-width="1"/>
+<text x="387" y="1024" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">当前窗口</text>
+<rect x="568" y="1004" width="21" height="21" rx="4" fill="#1A3045" stroke="none" stroke-width="1"/>
+<text x="601" y="1024" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="start">尚未生成</text>
+<text x="1686" y="1024" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="end">容量充足时，超过 30 组保留最近 5 组，随后逐组增长。</text>
+<text x="70" y="1134" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1111L115 1137" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1134" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">单个会话内的上下文超限</text>
+<text x="1728" y="1133" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">即使历史为零，长输入、图片和连续工具回执仍可能超过模型窗口。</text>
+<rect x="70" y="1171" width="1660" height="336" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1172" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1210" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">输入类型</text>
+<text x="92" y="1273.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">历史问答</text>
+<path d="M92 1300L1708 1300" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1342.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具交互</text>
+<path d="M92 1369L1708 1369" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1411.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">附件与图像</text>
+<path d="M92 1438L1708 1438" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1480.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">工具协议</text>
+<path d="M400 1181L400 1491" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422" y="1210" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">容量受限时的处理方式</text>
+<text x="422" y="1273.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按请求来源分组，优先选取符合预算的最近记录</text>
+<text x="422" y="1342.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按原始响应与调用标识配对，成组整理历史交互</text>
+<text x="422" y="1411.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按需回读原文或原图，核对请求中实际可见的像素</text>
+<text x="422" y="1480.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按阶段复用已加载且仍获授权的完整定义</text>
+<path d="M1101 1181L1101 1491" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1123" y="1210" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">保留内容</text>
+<text x="1123" y="1273.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">缺少来源标识时，保留内容相同的独立消息</text>
+<text x="1123" y="1342.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">未配对的调用声明、最新错误及未确认操作</text>
+<text x="1123" y="1411.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">文件版本、原消息位置、图片序号与媒体类型</text>
+<text x="1123" y="1480.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">有效定义、阶段变化、加载和执行范围</text>
+<rect x="70" y="1532" width="1660" height="67" rx="12" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="98" y="1575" font-size="23" fill="#FFC677" font-weight="650" text-anchor="start">预算顺序</text>
+<text x="263" y="1575" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">试算必要输入 → 选择可回读材料或历史组 → 计入引用与协议再测。仍超限且无可移内容时，暂停发送。</text>
+<text x="70" y="1660" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1637L115 1663" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1660" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">来源回读与会话恢复</text>
+<text x="432" y="1659" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">原文回读</text>
+<text x="1728" y="1659" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">同名文件依靠来源与版本定位</text>
+<rect x="106" y="1695" width="284" height="50" rx="8" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="248" y="1727.82" font-size="23" fill="#78B7FF" font-weight="600" text-anchor="middle">模型</text>
+<path d="M248 1746L248 1958" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="540" y="1695" width="284" height="50" rx="8" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="682" y="1727.82" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="middle">检索与回读工具</text>
+<path d="M682 1746L682 1958" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="974" y="1695" width="284" height="50" rx="8" fill="#272549" stroke="none" stroke-width="1"/>
+<text x="1116" y="1727.82" font-size="23" fill="#B39BFF" font-weight="600" text-anchor="middle">权限与来源索引</text>
+<path d="M1116 1746L1116 1958" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="1408" y="1695" width="284" height="50" rx="8" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="1550" y="1727.82" font-size="23" fill="#FFC677" font-weight="600" text-anchor="middle">历史与文件存储</text>
+<path d="M1550 1746L1550 1958" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M248 1805L682 1805" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="465" y="1793" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">请求历史记录或指定版本</text>
+<circle cx="248" cy="1805" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M682 1848L1116 1848" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="899" y="1836" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">校验访问主体、空间与文件标识</text>
+<circle cx="682" cy="1848" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M1116 1890L1550 1890" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1333" y="1878" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">按来源读取获准内容</text>
+<circle cx="1116" cy="1890" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M1550 1952L248 1952" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<text x="899" y="1940" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">原始材料与出处作为新回执进入后续请求</text>
+<circle cx="1550" cy="1952" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<rect x="70" y="1968" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="2011" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">会话恢复</text>
+<text x="304" y="2011" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">恢复已保存的窗口起点，移出的内容按需读取。每次读取重新校验访问权限，历史引用不授予访问权。</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">零历史也会超限</text>
+<text x="1728" y="2091" font-size="21" fill="#9EB5CE" text-anchor="end">合成窗口 100 单位，固定开销含协议 18、目标 14、证据 8、输出预留 20</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700">大回执　60 + 56 = 116</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA">正文换为 4 单位的原件版本引用</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA">占用降至 64，原始材料仍留档</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652" y="2169" font-size="26" fill="#53E8DA" font-weight="700">连续调用　60 + 3 × 16 = 108</text>
+<text x="652" y="2214" font-size="23" fill="#C8D9EA">仅外置第一份正文，保留三组调用</text>
+<text x="652" y="2252" font-size="23" fill="#C8D9EA">占用降至 96，后两份原样保留</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1206" y="2169" font-size="26" fill="#FFC677" font-weight="700">目标增至 51　最小占用 101</text>
+<text x="1206" y="2214" font-size="23" fill="#C8D9EA">保留原始要求与未确认操作</text>
+<text x="1206" y="2252" font-size="23" fill="#C8D9EA">报告容量缺口，不截断、不重放</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#78B7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">2.1  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.2 压缩算法   ·   2.3 文件与图片   ·   2.4 任务验证</text>
+</g>
+</svg>

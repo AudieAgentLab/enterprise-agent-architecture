@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">多智能体调度与并发控制</title><desc id="desc">模型识别任务依赖，执行器校验并发条件，按调用顺序汇总各分支结果。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">多智能体调度与并发控制</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">模型识别任务依赖，执行器校验并发条件，按调用顺序汇总各分支结果。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#53E8DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M16 3H24V11H16ZM3 28H11V36H3ZM29 28H37V36H29ZM20 11V19H7V28M20 19H33V28" fill="none" stroke="#53E8DA" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#53E8DA" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">3.3  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">委派边界与活跃路径</text>
+<text x="449.5" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">调用关系</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">按服务端智能体身份判断，分支携带不可变路径</text>
+<rect x="70" y="357" width="809" height="407" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="917" y="357" width="813" height="407" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="104" y="406" font-size="27" fill="#FFC677" font-weight="700" text-anchor="start">循环委派拦截</text>
+<text x="951" y="406" font-size="27" fill="#53E8DA" font-weight="700" text-anchor="start">允许独立分支复用</text>
+<circle cx="214" cy="513" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="214" y="521" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">A</text>
+<circle cx="477" cy="513" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="477" y="521" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">B</text>
+<circle cx="740" cy="513" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="740" y="521" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">C</text>
+<path d="M245 513L443 513" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M508 513L706 513" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M740 543V576Q740 599 717 599H237Q214 599 214 576V547" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<rect x="364" y="579" width="222" height="42" rx="8" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="475" y="607.14" font-size="21" fill="#FFC677" font-weight="600" text-anchor="middle">目标已在路径中</text>
+<text x="104" y="678" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">路径 A → B → C 再调用 A，派发前拒绝。</text>
+<text x="104" y="724" font-size="20" fill="#FFC677" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">AGENT_INVOCATION_CYCLE</text>
+<text x="835" y="724" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">未创建子会话</text>
+<circle cx="1029" cy="520" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="1029" y="528" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">A</text>
+<circle cx="1295" cy="464" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="1295" y="472" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">B</text>
+<circle cx="1295" cy="584" r="27" fill="#123456" stroke="#78B7FF" stroke-width="2"/>
+<text x="1295" y="592" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">C</text>
+<circle cx="1598" cy="464" r="27" fill="#0F3B3C" stroke="#53E8DA" stroke-width="2"/>
+<text x="1598" y="472" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">D</text>
+<circle cx="1598" cy="584" r="27" fill="#0F3B3C" stroke="#53E8DA" stroke-width="2"/>
+<text x="1598" y="592" font-size="23" fill="#EFF7FF" font-weight="700" text-anchor="middle">D</text>
+<path d="M1058 513L1261 469" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1058 527L1261 577" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1326 464L1564 464" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M1326 584L1564 584" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<text x="951" y="678" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">两条路径分别调用 D，且各用独立会话。</text>
+<text x="951" y="724" font-size="22" fill="#9EB5CE" font-weight="400" text-anchor="start">子任务返回后恢复父路径，已退出的节点可以再次调用。</text>
+<text x="70" y="829" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 806L115 832" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="829" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">并行资格判定</text>
+<text x="355" y="828" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">批量准入</text>
+<text x="1728" y="828" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">模型判断依赖关系，执行器按工具元数据约束派发</text>
+<rect x="70" y="866" width="376" height="108" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="258" y="916" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">参数已确定</text>
+<text x="258" y="952" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">依赖前项结果则分批</text>
+<rect x="498" y="866" width="376" height="108" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="686" y="916" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">同批至少两项</text>
+<text x="686" y="952" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">单次响应中的调用</text>
+<path d="M450 920L491 920" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="926" y="866" width="376" height="108" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="1114" y="916" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">每项均支持并行</text>
+<text x="1114" y="952" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">普通写入保持原序</text>
+<path d="M878 920L919 920" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1354" y="866" width="376" height="108" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1542" y="916" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">并发键互不冲突</text>
+<text x="1542" y="952" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">同一已有会话串行</text>
+<path d="M1306 920L1347 920" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1443 979V1027H1130" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)"/>
+<rect x="657" y="995" width="464" height="88" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="889" y="1035" font-size="24" fill="#EFF7FF" font-weight="700" text-anchor="middle">并行派发</text>
+<text x="889" y="1071" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">独立分支各自保留授权</text>
+<text x="75" y="1029" font-size="23" fill="#FFC677" font-weight="650" text-anchor="start">任一条件不满足</text>
+<text x="75" y="1068" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="start">沿原顺序执行，避免争用同一会话租约。</text>
+<text x="1729" y="1068" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">并行资格与只读属性独立判定</text>
+<text x="70" y="1154" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1131L115 1157" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1154" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">并行派发，按序汇总</text>
+<text x="449.5" y="1153" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">分支归并</text>
+<text x="1728" y="1153" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">时间轴为合成示例   ·   单位秒</text>
+<rect x="70" y="1190" width="1660" height="411" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<path d="M374 1264L374 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="374" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">0 s</text>
+<path d="M596 1264L596 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="596" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">1 s</text>
+<path d="M818 1264L818 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="818" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">2 s</text>
+<path d="M1040 1264L1040 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="1040" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">3 s</text>
+<path d="M1262 1264L1262 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="1262" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">4 s</text>
+<path d="M1484 1264L1484 1490" fill="none" stroke="#29435F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="1484" y="1242" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="middle" class="m" letter-spacing="0.35">5 s</text>
+<text x="110" y="1311" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">分支 A</text>
+<text x="270" y="1311" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">#01</text>
+<rect x="374" y="1280" width="932.4000000000001" height="43" rx="8" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.4"/>
+<text x="396" y="1309" font-size="21" fill="#53E8DA" font-weight="600" text-anchor="start">已完成</text>
+<text x="1286.4" y="1308" font-size="20" fill="#53E8DA" font-weight="500" text-anchor="end" class="m" letter-spacing="0.35">4.2 s</text>
+<text x="110" y="1385" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">分支 B</text>
+<text x="270" y="1385" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">#02</text>
+<rect x="374" y="1354" width="532.8" height="43" rx="8" fill="#123456" stroke="#78B7FF" stroke-width="1.4"/>
+<text x="396" y="1383" font-size="21" fill="#78B7FF" font-weight="600" text-anchor="start">明确拒绝</text>
+<text x="886.8" y="1382" font-size="20" fill="#78B7FF" font-weight="500" text-anchor="end" class="m" letter-spacing="0.35">2.4 s</text>
+<path d="M911.8 1375L1306.4 1375" fill="none" stroke="#658099" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="110" y="1459" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">分支 C</text>
+<text x="270" y="1459" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">#03</text>
+<rect x="374" y="1428" width="732.5999999999999" height="43" rx="8" fill="#362B24" stroke="#FFC677" stroke-width="1.4"/>
+<text x="396" y="1457" font-size="21" fill="#FFC677" font-weight="600" text-anchor="start">结果未知</text>
+<text x="1086.6" y="1456" font-size="20" fill="#FFC677" font-weight="500" text-anchor="end" class="m" letter-spacing="0.35">3.3 s</text>
+<path d="M1111.6 1449L1306.4 1449" fill="none" stroke="#658099" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M1306.4 1260L1306.4 1491" fill="none" stroke="#53E8DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1667" y="1312" font-size="21" fill="#C8D9EA" font-weight="500" text-anchor="end">等待已派发分支</text>
+<text x="1667" y="1385" font-size="21" fill="#78B7FF" font-weight="500" text-anchor="end">先返回</text>
+<text x="1667" y="1459" font-size="21" fill="#FFC677" font-weight="500" text-anchor="end">不自动重放</text>
+<path d="M101 1500L1696 1500" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="1558" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="start">回执到达</text>
+<text x="280" y="1559" font-size="24" fill="#EFF7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">B  →  C  →  A</text>
+<text x="725" y="1558" font-size="23" fill="#9EB5CE" font-weight="400" text-anchor="start">消费顺序</text>
+<text x="895" y="1559" font-size="24" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="0.35">A  →  B  →  C</text>
+<text x="1680" y="1558" font-size="21" fill="#C8D9EA" font-weight="400" text-anchor="end">并发区间 4.2 秒，各分支耗时合计 9.9 秒</text>
+<rect x="70" y="1630" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="1673" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">批次执行</text>
+<text x="304" y="1673" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">派发前保存检查点。各分支在虚拟线程执行，按原响应和调用身份汇总结果与异常，交回主任务继续决策。</text>
+<text x="70" y="1760" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1737L115 1763" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1760" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">父任务停止与子任务结果</text>
+<text x="512.5" y="1759" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">取消执行</text>
+<text x="1728" y="1759" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">取消信号按原调用身份传播</text>
+<rect x="101" y="1797" width="284" height="50" rx="8" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="243" y="1829.82" font-size="23" fill="#78B7FF" font-weight="600" text-anchor="middle">父任务</text>
+<path d="M243 1848L243 2040" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="545" y="1797" width="284" height="50" rx="8" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="687" y="1829.82" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="middle">子会话 A</text>
+<path d="M687 1848L687 2040" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="981" y="1797" width="284" height="50" rx="8" fill="#272549" stroke="none" stroke-width="1"/>
+<text x="1123" y="1829.82" font-size="23" fill="#B39BFF" font-weight="600" text-anchor="middle">子会话 B</text>
+<path d="M1123 1848L1123 2040" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="1415" y="1797" width="284" height="50" rx="8" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="1557" y="1829.82" font-size="23" fill="#FFC677" font-weight="600" text-anchor="middle">原执行账本</text>
+<path d="M1557 1848L1557 2040" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M243 1895L687 1895" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="465" y="1883" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">请求停止 A</text>
+<circle cx="243" cy="1895" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M243 1939L1123 1939" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="683" y="1927" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">请求停止 B</text>
+<circle cx="243" cy="1939" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M687 1986L1557 1986" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<text x="1122" y="1974" font-size="22" fill="#FFC677" font-weight="500" text-anchor="middle">A 已停止，外部结果仍待核对</text>
+<circle cx="687" cy="1986" r="4" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M1123 2030L1557 2030" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<text x="1340" y="2018" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">B 已停止，保留独立回执</text>
+<circle cx="1123" cy="2030" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">并发不变量</text>
+<text x="323.5" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">会话互斥</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">相同已有会话编号按原序处理</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">独立新会话可重叠运行</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">失败隔离</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">一项失败不丢弃其他成功结果</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">同键成功记录不覆盖未确认项</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">取消边界</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">停止事件与外部结果分别记录</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">本地取消不代表远端已回滚</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">3.3  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    3.1 取消与恢复   ·   4.2 委派权限   ·   7.1 并发计时</text>
+</g>
+</svg>

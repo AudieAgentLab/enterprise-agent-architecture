@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170" role="img" aria-labelledby="fencing-order-title fencing-order-desc">
+  <title id="fencing-order-title">8.2　跨节点接管的写入窗口</title>
+  <desc id="fencing-order-desc">协调端与资源端分别提交。示意相同旧请求在第 2 代写入屏障安装前后到达，只有先在资源端安装再公告的顺序能排除交接完成后的旧写入。</desc>
+  <defs>
+    <marker id="fencing-order-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="fencing-order-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="fencing-order-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="fencing-order-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1170" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　先公告接管，旧写入仍可能成功</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">存在窗口 · 资源端仍接受第 1 代</text>
+    <rect x="35.5" y="117" width="365" height="90" rx="45" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="218" y="173" font-size="32" font-weight="600" fill="#80bfff">协调端</text>
+    <path d="M218 210v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <rect x="616.5" y="117" width="365" height="90" rx="45" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="799" y="173" font-size="32" font-weight="600" fill="#bba1ff">资源端</text>
+    <path d="M799 210v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <rect x="1191.5" y="117" width="365" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1374" y="173" font-size="32" font-weight="600" fill="#ffc477">旧持有者</text>
+    <path d="M1374 210v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <circle cx="218" cy="270" r="7" fill="#ffc477"/>
+    <rect x="318" y="245" width="204" height="46" rx="9" fill="#081528"/>
+    <text x="420" y="278" font-size="28" font-weight="600" fill="#ffc477">公告接管完成</text>
+    <path d="M218 454H792" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#fencing-order-b)"/>
+    <rect x="367.5" y="401" width="285" height="46" rx="9" fill="#081528"/>
+    <text x="510" y="434" font-size="28" font-weight="600" fill="#80bfff">此时才安装第 2 代</text>
+    <path d="M1374 345H806" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#fencing-order-g)"/>
+    <rect x="938" y="293" width="306" height="46" rx="9" fill="#081528"/>
+    <text x="1091" y="326" font-size="28" font-weight="600" fill="#ffc477">迟到写入 · 第 1 代</text>
+    <circle cx="1374" cy="345" r="7" fill="#ffc477"/>
+    <rect x="697" y="356" width="204" height="46" rx="9" fill="#081528"/>
+    <text x="799" y="389" font-size="28" font-weight="600" fill="#ffc477">旧写入被接受</text>
+    <path d="M22 521H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="579" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　先推进资源代次，再公告接管</text>
+    <text x="1572" y="579" fill="#abc5e0" text-anchor="end" font-size="28">屏障已生效 · 资源端只接受第 2 代</text>
+    <rect x="35.5" y="636" width="365" height="90" rx="45" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="218" y="692" font-size="32" font-weight="600" fill="#80bfff">协调端</text>
+    <path d="M218 729v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <rect x="616.5" y="636" width="365" height="90" rx="45" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="799" y="692" font-size="32" font-weight="600" fill="#bba1ff">资源端</text>
+    <path d="M799 729v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <rect x="1191.5" y="636" width="365" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1374" y="692" font-size="32" font-weight="600" fill="#ffc477">旧持有者</text>
+    <path d="M1374 729v271" stroke="#33516e" fill="none" stroke-width="3" stroke-dasharray="8 10"/>
+    <path d="M218 769H792" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#fencing-order-t)"/>
+    <rect x="412.5" y="721" width="195" height="46" rx="9" fill="#081528"/>
+    <text x="510" y="754" font-size="28" font-weight="600" fill="#53e5d0">安装第 2 代</text>
+    <path d="M799 840H225" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#fencing-order-t)"/>
+    <rect x="423" y="793" width="174" height="46" rx="9" fill="#081528"/>
+    <text x="510" y="826" font-size="28" font-weight="600" fill="#53e5d0">资源端确认</text>
+    <circle cx="218" cy="896" r="7" fill="#53e5d0"/>
+    <rect x="317" y="870" width="204" height="46" rx="9" fill="#081528"/>
+    <text x="419" y="903" font-size="28" font-weight="600" fill="#53e5d0">公告接管完成</text>
+    <path d="M1374 940H806" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#fencing-order-g)"/>
+    <rect x="938" y="888" width="306" height="46" rx="9" fill="#081528"/>
+    <text x="1091" y="921" font-size="28" font-weight="600" fill="#ffc477">迟到写入 · 第 1 代</text>
+    <circle cx="1374" cy="940" r="7" fill="#ffc477"/>
+    <rect x="712" y="951" width="174" height="46" rx="9" fill="#081528"/>
+    <text x="799" y="984" font-size="28" font-weight="600" fill="#53e5d0">拒绝旧写入</text>
+    <rect x="35" y="1037" width="1530" height="104" rx="18" fill="#112841"/>
+    <text x="800" y="1103" font-size="31" font-weight="600" fill="#edf6ff">枚举 6 种顺序，1 种发生公告后旧写入。限定先安装再公告，剩下 3 种均未发生。</text>
+  </g>
+</svg>

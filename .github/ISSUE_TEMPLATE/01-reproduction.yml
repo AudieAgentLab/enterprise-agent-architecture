@@ -1,0 +1,49 @@
+name: "示例运行与故障复现"
+description: "示例无法运行、状态异常或结果与约定不符"
+title: "[复现] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        一次描述一条执行路径。涉及写入时，沿用原操作的回执，避免为复现而重复投递。
+        **这里的内容会公开。** 请用合成数据替换现场样本，省略账号、密钥、内部地址和个人路径。请勿上传原始日志、未脱敏截图或可利用的漏洞细节。
+  - type: input
+    id: environment
+    attributes:
+      label: "运行条件"
+      description: "注明代码版本、Python 版本和系统类型。"
+      placeholder: "示例版本或提交短号，Python 3.11，Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "最小复现"
+      description: "写出命令、合成输入和故障发生的位置。并发问题可补充先后顺序。"
+      placeholder: "python -m labs.faults --case receiver --json"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期行为与依据"
+      description: "哪一条状态约定或手册描述支持这个预期？"
+      placeholder: "接收端已经提交。恢复时应查询原操作，写入数保持为 1。"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果"
+      description: "保留首个异常类型、关键状态和计数。无法观察的值可以写未知。"
+      placeholder: "台账为 submitting，查询返回……，恢复前后写入数……"
+    validations:
+      required: true
+  - type: textarea
+    id: frequency
+    attributes:
+      label: "复现频率与对照"
+      description: "有多次观测时，写出样本数和唯一改变的变量。"
+      placeholder: "只改变退出位置后，结果如何变化？"
+    validations:
+      required: false

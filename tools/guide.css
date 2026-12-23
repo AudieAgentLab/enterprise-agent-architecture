@@ -1,0 +1,75 @@
+* {box-sizing:border-box}
+body {width:1800px;margin:0;background:#081528;color:#eff7ff;font:36px/1.4 Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;print-color-adjust:exact}
+main {height:2360px;padding:82px 88px 0}
+svg {display:block}
+.flows h2 {font-size:40px;margin:32px 0 10px;border-top:2px solid #284563;padding-top:22px}
+.flows svg {margin:0 auto}
+header,.entry {display:flex;align-items:center;justify-content:space-between}
+header {font:32px monospace;color:#55e4d3;padding-bottom:38px;border-bottom:2px solid #284563}
+header span {color:#a5bbd6}
+h1 {font-size:94px;line-height:1.2;margin:75px 0 45px;letter-spacing:-2px}
+h2 {color:#54e5d4;font-size:48px;line-height:1.2;margin:0 0 32px}
+p {margin:0;color:#c6d7e9;line-height:1.48}
+.index {display:grid;grid-template-columns:1fr 1fr;gap:46px 52px;margin-top:68px}
+.section {display:flex;align-items:center;height:65px;background:#123149;border-left:7px solid #53e8da;margin-top:10px;padding-left:20px;font-weight:bold;font-size:36px}
+.entry {height:73px;margin-left:30px;padding:0 14px 0 28px;border-left:3px solid #294962;font-size:32px;color:#d0deee}
+.entry span {flex:1;min-width:0;white-space:nowrap;font-size:30px}
+b,code {font-family:Consolas,"Liberation Mono",monospace;font-weight:normal}
+.entry b {width:78px;color:#75bbff}
+.section b {width:80px;color:#56e5d4;font-size:30px}
+.entry em {color:#a7bad1;font-style:normal}
+footer {display:flex;align-items:center;gap:60px;margin:0 88px;height:102px;border-top:2px solid #284563;font-size:26px;color:#a9bfd6;white-space:nowrap}
+body>svg+footer {position:relative;margin:-44px 72px 0}
+footer .refs {display:flex;gap:36px;margin-left:auto;color:#9eb8d0;font-size:23px}
+footer b {color:#c5d7e9}
+article strong {color:#53e8da}
+article {margin-top:84px}
+article h2 {font-size:45px}
+code {font-size:36px;color:#ffc677}
+table {width:100%;border-collapse:collapse;margin:36px 0 39px;line-height:1.25}
+td {background:#0c1e32;border-bottom:2px solid #284563;padding:19px 27px;font-size:34px}
+tr:first-child td {color:#7ebcff;background:#142e47;font-weight:bold}
+td:nth-child(2) {width:43%}
+.trace {margin:68px 0}
+.trace section {display:flex;padding:46px 32px;min-height:292px;border-top:2px solid #2b465e}
+.trace b {flex:0 0 200px;font-size:58px;color:#53e8da}
+.trace h2 {font-size:43px;margin-bottom:20px}
+.limit {margin-top:46px;background:#10263c;padding:40px}
+.card {margin-top:28px;padding:32px 46px;background:#10263c;border-radius:16px;height:323px}
+.card h2 {font-size:40px;margin-bottom:16px;color:#edf5ff}
+.card p {font-size:33px;line-height:1.55}
+.card p+p {color:#e1edf9;margin-bottom:22px}
+.card span {display:inline-block;color:#80c1ff;width:420px;font-size:31px}
+.card strong {margin-right:38px}
+
+.topic h1 {font-size:78px}
+.index>div {min-width:0}
+.entry em,.entry b {font:28px Consolas,monospace}
+.trace section {padding:38px 24px;min-height:294px}
+.trace b {flex-basis:165px}
+.limit {border-left:6px solid #53e8da}
+.illustrated {height:auto;padding-bottom:68px}
+.illustrated figure {margin:20px auto 40px;width:1600px}
+.illustrated .trace {margin:38px 0}
+.illustrated .trace section {padding:24px 12px;min-height:0}
+.illustrated .trace h2 {font-size:37px;margin-bottom:8px}
+.illustrated .trace b {font-size:40px;flex-basis:117px}
+.illustrated p {font-size:32px;line-height:1.45}
+.illustrated .limit {margin-top:24px;padding:25px 30px}
+.illustrated .card {height:auto;padding:20px 32px;margin-top:20px}
+.illustrated .card h2 {font-size:36px;margin-bottom:8px}
+.illustrated .card p+p {margin-bottom:10px}
+.illustrated .card span {font-size:29px}
+.preface p {font-size:40px;line-height:1.72;margin-top:32px;text-align:justify;text-wrap:pretty}
+.preface>p:first-child {color:#edf6ff;font-size:43px;line-height:1.63}
+.preface h2 {margin:78px 0 0;font-size:46px}
+.preface .closing {font-size:36px;margin-top:66px;padding-top:45px;border-top:2px solid #34526d;color:#bbd1e5}
+.preface .example {background:#10263c;border-left:6px solid #55e4d3;padding:24px 38px}
+.example strong {color:#55e4d3}
+aside {display:grid;grid-template-columns:410px 1fr;align-items:center;gap:44px;background:#10263c;border-bottom:3px solid #2c5069;padding:36px 70px}
+aside div {font-size:36px;font-weight:bold;border-left:6px solid #55e4d3;padding-left:26px}
+aside b {display:block;color:#55e4d3;font-size:29px;margin-bottom:10px}
+aside p {font-size:32px;text-wrap:pretty}
+.chapter aside {padding:30px 36px;grid-template-columns:320px 1fr}
+.chapter article {margin-top:52px}
+.illustrated h1+p {font-size:35px;margin-bottom:34px}

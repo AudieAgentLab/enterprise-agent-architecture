@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="receipt-title receipt-desc">
+  <title id="receipt-title">从进程退出到版本交付</title>
+  <desc id="receipt-desc">脚本退出后独立回读文件。核验不符时修订后重新核验。保存选定版本后可以释放工作区。投递按原操作确认，回执丢失时只查询，证据不足则保留未知。</desc>
+  <defs>
+    <marker id="receipt-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="receipt-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="receipt-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="receipt-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1080" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <rect x="49" y="82" width="316" height="90" rx="45" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="207" y="138" font-size="32" font-weight="600" fill="#80bfff">命令 C9 退出</text>
+    <path d="M366 127H582" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-b)"/>
+    <rect x="587" y="82" width="366" height="90" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="770" y="138" font-size="32" font-weight="600" fill="#edf6ff">收集候选文件</text>
+    <path d="M770 173V260" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-b)"/>
+    <path d="M770 266 l193 92 -193 92 -193 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="770" y="369" font-size="32" font-weight="600" fill="#edf6ff">回读一致？</text>
+    <path d="M964 358H1190" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-g)"/>
+    <text x="1063" y="332" font-size="28" font-weight="600" fill="#ffc477">否</text>
+    <rect x="1195" y="295" width="346" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1368" y="347" font-size="26" font-weight="500" fill="#ffc477">保留原版本</text>
+    <text x="1368" y="391" font-size="32" font-weight="600" fill="#edf6ff">生成修订稿</text>
+    <path d="M1368 294V127H958" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-g)"/>
+    <text x="1156" y="102" font-size="28" font-weight="600" fill="#ffc477">重新核验</text>
+    <path d="M770 451V527" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-t)"/>
+    <text x="809" y="500" font-size="28" font-weight="600" fill="#53e5d0">是</text>
+    <rect x="581" y="533" width="378" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="770" y="585" font-size="26" font-weight="500" fill="#53e5d0">独立保存</text>
+    <text x="770" y="629" font-size="32" font-weight="600" fill="#edf6ff">登记交付版本 V2</text>
+    <path d="M580 596H381" fill="none" stroke="#bba1ff" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-p)"/>
+    <text x="480" y="571" font-size="27" font-weight="600" fill="#bba1ff">可回收</text>
+    <rect x="38" y="533" width="338" height="126" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="207" y="585" font-size="26" font-weight="500" fill="#bba1ff">工作区 W7</text>
+    <text x="207" y="629" font-size="32" font-weight="600" fill="#edf6ff">按租约释放</text>
+    <path d="M770 660V741" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-t)"/>
+    <text x="953" y="713" font-size="27" font-weight="600" fill="#53e5d0">已获投递授权</text>
+    <rect x="581" y="747" width="378" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="770" y="799" font-size="26" font-weight="500" fill="#53e5d0">目标与版本固定</text>
+    <text x="770" y="843" font-size="32" font-weight="600" fill="#edf6ff">提交操作 A</text>
+    <path d="M580 810H384" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-t)"/>
+    <text x="480" y="785" font-size="27" font-weight="600" fill="#53e5d0">确认受理</text>
+    <rect x="35" y="765" width="344" height="90" rx="45" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="207" y="821" font-size="32" font-weight="600" fill="#53e5d0">记录受理回执</text>
+    <path d="M960 810H1186" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-g)"/>
+    <text x="1073" y="785" font-size="27" font-weight="600" fill="#ffc477">响应丢失</text>
+    <rect x="1191" y="747" width="354" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1368" y="799" font-size="26" font-weight="500" fill="#ffc477">沿用剩余预算</text>
+    <text x="1368" y="843" font-size="32" font-weight="600" fill="#edf6ff">只查询 A</text>
+    <path d="M1190 840H1100V985H207V861" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-t)" stroke-dasharray="11 8"/>
+    <text x="656" y="961" font-size="28" font-weight="600" fill="#53e5d0">查到匹配的受理记录</text>
+    <path d="M1368 874V949" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#receipt-g)"/>
+    <text x="1456" y="921" font-size="27" font-weight="600" fill="#ffc477">未确认</text>
+    <rect x="1191" y="954" width="354" height="90" rx="45" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1368" y="1010" font-size="32" font-weight="600" fill="#ffc477">保留未知状态</text>
+  </g>
+</svg>

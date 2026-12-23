@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.sqlite3
+*.sqlite3-*
+/knowledge-governance.pdf
+/cloud-agent-runtime-atlas.pdf
+/enterprise-ai-agent - 副本.pdf
+/png/
+/pdf/

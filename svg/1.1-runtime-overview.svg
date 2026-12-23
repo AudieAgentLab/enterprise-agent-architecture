@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2600" viewBox="0 0 1800 2600" role="img" aria-labelledby="overview-title overview-desc">
+  <title id="overview-title">企业级 AI Agent 系统架构</title>
+  <desc id="overview-desc">任务 T 在组织授权下进入运行时。上下文按需引用档案、个人记忆、组织知识与工具定义。模型决定答复或申请工具调用。运行时校验权限与预算，调度外部服务、隔离沙箱和子任务，持久化回执并带回下一次推理。接管时按原命令、版本和外部操作分别查证。</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#0d2941"/><stop offset=".6" stop-color="#081528"/><stop offset="1" stop-color="#0b2334"/></linearGradient>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#23455e"/></pattern>
+    <marker id="end-B" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#82bfff"/></marker>
+    <marker id="end-T" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#50e7d3"/></marker>
+    <marker id="end-V" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#b7a2ff"/></marker>
+    <marker id="end-A" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc77a"/></marker>
+    </defs>
+    <rect width="1800" height="2600" fill="#081528"/><rect width="1800" height="184" fill="url(#sky)"/><rect width="1800" height="184" fill="url(#mesh)" opacity=".55"/>
+    <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <!-- 入口与授权范围 -->
+    <text x="69" y="58" font-size="28" font-weight="600" fill="#50e7d3" text-anchor="start">1.1   /   架构与设计原则</text>
+    <text x="67" y="142" font-size="70" font-weight="700" fill="#f0f7ff" text-anchor="start">企业级 AI Agent 系统架构</text>
+    <path d="M1050 116h77" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <text x="1148" y="126" font-size="28" font-weight="600" fill="#82bfff" text-anchor="start">调用</text>
+    <path d="M1282 116h77" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-T)"/>
+    <text x="1380" y="126" font-size="28" font-weight="600" fill="#50e7d3" text-anchor="start">反馈</text>
+    <path d="M1514 116h77" fill="none" stroke="#ffc77a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-A)" stroke-dasharray="10 10"/>
+    <text x="1612" y="126" font-size="28" font-weight="600" fill="#ffc77a" text-anchor="start">异常</text>
+    <path d="M68 184H1732" fill="none" stroke="#273f5b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="69" y="234" width="422" height="132" rx="60" fill="#102844" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="280" y="293" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">用户与应用</text>
+    <text x="280" y="340" font-size="29" font-weight="500" fill="#82bfff" text-anchor="middle">原始要求 · 表格 · 图片</text>
+    <g data-topic="3.4">
+    <rect x="607" y="227.5" width="586" height="145" rx="20" fill="#102844" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="900" y="293" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">任务准入与调度</text>
+    <text x="900" y="340" font-size="29" font-weight="500" fill="#82bfff" text-anchor="middle">去重 · 租户配额 · 期限 · 取消</text>
+    </g>
+    <g data-topic="5.4">
+    <rect x="1287" y="234" width="422" height="132" rx="20" fill="#232342" stroke="#b7a2ff" stroke-width="2.8"/>
+    <text x="1498" y="293" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">组织与身份</text>
+    <text x="1498" y="340" font-size="29" font-weight="500" fill="#b7a2ff" text-anchor="middle">主体 · 空间 · 资源范围</text>
+    </g>
+    <path d="M492 300H601" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <path d="M1286 300H1200" fill="none" stroke="#b7a2ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-V)"/>
+    <path d="M900 374V490" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <rect x="748.19" y="410" width="303.62" height="44" rx="10" fill="#081528"/>
+    <text x="900" y="442" font-size="27" font-weight="600" fill="#82bfff" text-anchor="middle">任务 T  ·  授权范围</text>
+    <!-- 上下文来源与推理 -->
+    <text x="70" y="441" font-size="29" font-weight="600" fill="#97aec9" text-anchor="start">按需读取</text>
+    <g data-topic="2.1">
+    <rect x="70" y="478" width="412" height="146" rx="16" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <path transform="translate(99 512) scale(1.75)" d="M2 6h8l2 3h10v12H2z M6 13h12 M6 17h7" fill="none" stroke="#b7a2ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="544" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="start">会话档案</text>
+    <text x="101" y="593" font-size="28" font-weight="400" fill="#c6d8eb" text-anchor="start">原话 · 图片 · 文件版本</text>
+    </g>
+    <path d="M483 551H543" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g data-topic="4.1">
+    <rect x="70" y="651" width="412" height="146" rx="16" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <path transform="translate(99 685) scale(1.75)" d="M5 21v-2a7 5 0 0 1 14 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#b7a2ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="717" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="start">个人记忆</text>
+    <text x="101" y="766" font-size="28" font-weight="400" fill="#c6d8eb" text-anchor="start">偏好召回 · 纠正与遗忘</text>
+    </g>
+    <path d="M483 724H543" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g data-topic="4.4">
+    <rect x="70" y="824" width="412" height="146" rx="16" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <path transform="translate(99 858) scale(1.75)" d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1Z M12 5v15" fill="none" stroke="#b7a2ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="890" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="start">组织知识库</text>
+    <text x="101" y="939" font-size="28" font-weight="400" fill="#c6d8eb" text-anchor="start">授权检索 · 来源与版本</text>
+    </g>
+    <path d="M483 897H543" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <g data-topic="4.2">
+    <rect x="70" y="997" width="412" height="146" rx="16" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <path transform="translate(99 1031) scale(1.75)" d="M2 2h8v8H2z M14 2h8v8h-8z M2 14h8v8H2z M18 14v8m-4-4h8" fill="none" stroke="#b7a2ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="1063" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="start">能力目录</text>
+    <text x="101" y="1112" font-size="28" font-weight="400" fill="#c6d8eb" text-anchor="start">技能 · MCP · 插件定义</text>
+    </g>
+    <path d="M483 1070H543" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M543 551V1070" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="543" cy="601" r="7" fill="#b7a2ff"/>
+    <circle cx="543" cy="724" r="7" fill="#b7a2ff"/>
+    <circle cx="543" cy="897" r="7" fill="#b7a2ff"/>
+    <path d="M543 601H601" fill="none" stroke="#b7a2ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-V)"/>
+    <rect x="607" y="497" width="586" height="194" rx="24" fill="#102844" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="900" y="550" font-size="34" font-weight="700" fill="#82bfff" text-anchor="middle">Agent Harness</text>
+    <text x="900" y="605" font-size="42" font-weight="700" fill="#f0f7ff" text-anchor="middle">组装模型输入</text>
+    <text x="900" y="655" font-size="30" font-weight="500" fill="#c6d8eb" text-anchor="middle">完整调用组 · 引用回读 · 按预算压缩</text>
+    <path d="M900 692V811" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <rect x="830" y="738" width="140" height="44" rx="10" fill="#081528"/>
+    <text x="900" y="770" font-size="27" font-weight="600" fill="#82bfff" text-anchor="middle">最终请求</text>
+    <circle cx="900" cy="712" r="7" fill="#82bfff"/>
+    <g data-topic="1.2">
+    <rect x="640" y="818" width="520" height="140" rx="20" fill="#102844" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="900" y="881" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">模型推理</text>
+    <text x="900" y="928" font-size="29" font-weight="500" fill="#82bfff" text-anchor="middle">结合目标、工具定义与回执</text>
+    </g>
+    <path d="M900 959V987" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <path d="M900 994 1100 1091 900 1188 700 1091Z" fill="#10313e" stroke="#50e7d3" stroke-width="3"/>
+    <text x="900" y="1103" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="middle">需要工具？</text>
+    <path d="M1102 1091H1319" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-T)"/>
+    <rect x="1185.5" y="1033" width="59" height="44" rx="10" fill="#081528"/>
+    <text x="1215" y="1065" font-size="27" font-weight="600" fill="#50e7d3" text-anchor="middle">否</text>
+    <rect x="1326" y="1040" width="375" height="102" rx="51" fill="#0c333d" stroke="#50e7d3" stroke-width="2.8"/>
+    <text x="1513" y="1104" font-size="37" font-weight="700" fill="#50e7d3" text-anchor="middle">返回结果</text>
+    <path d="M900 1189V1273" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <rect x="726.86" y="1210" width="346.28000000000003" height="44" rx="10" fill="#081528"/>
+    <text x="900" y="1242" font-size="27" font-weight="600" fill="#82bfff" text-anchor="middle">是  /  调用标识 · 参数</text>
+    <!-- 前缀缓存与计量属于模型请求的观测分支 -->
+    <g data-topic="2.6">
+    <rect x="1310" y="499" width="391" height="258" rx="20" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <text x="1505" y="565" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">前缀缓存</text>
+    <text x="1505" y="619" font-size="29" font-weight="500" fill="#c6d8eb" text-anchor="middle">稳定指令与工具顺序</text>
+    <text x="1505" y="666" font-size="29" font-weight="500" fill="#c6d8eb" text-anchor="middle">定位首次输入差异</text>
+    <text x="1505" y="720" font-size="29" font-weight="600" fill="#82bfff" text-anchor="middle">核对服务端命中量</text>
+    </g>
+    <path d="M900 712H1304" fill="none" stroke="#82bfff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)" stroke-dasharray="10 10"/>
+    <g data-topic="7.1">
+    <rect x="1310" y="805" width="391" height="158" rx="20" fill="#0e2035" stroke="#273f5b" stroke-width="2"/>
+    <text x="1505" y="871" font-size="35" font-weight="700" fill="#f0f7ff" text-anchor="middle">请求观测</text>
+    <text x="1505" y="922" font-size="29" font-weight="500" fill="#c6d8eb" text-anchor="middle">耗时 · 费用 · 失败归因</text>
+    </g>
+    <path d="M1161 888H1304" fill="none" stroke="#82bfff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)" stroke-dasharray="10 10"/>
+    <path d="M1505 759V799" fill="none" stroke="#82bfff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)" stroke-dasharray="10 10"/>
+    <!-- 派发与并行执行 -->
+    <rect x="568" y="1280" width="664" height="153" rx="22" fill="#102844" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="900" y="1336" font-size="35" font-weight="700" fill="#82bfff" text-anchor="middle">Agent Runtime</text>
+    <text x="900" y="1394" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">复核调用权限 · 预算 · 执行权</text>
+    <g data-topic="5.3">
+    <rect x="72" y="1288" width="414" height="136" rx="20" fill="#232342" stroke="#b7a2ff" stroke-width="2.8"/>
+    <text x="279" y="1349" font-size="36" font-weight="700" fill="#f0f7ff" text-anchor="middle">接管与并发控制</text>
+    <text x="279" y="1396" font-size="29" font-weight="500" fill="#b7a2ff" text-anchor="middle">租约代次 · 分支写入权</text>
+    </g>
+    <path d="M488 1356H562" fill="none" stroke="#b7a2ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-V)"/>
+    <path d="M1233 1356H1334" fill="none" stroke="#ffc77a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-A)" stroke-dasharray="10 10"/>
+    <rect x="1243" y="1293" width="86" height="44" rx="10" fill="#081528"/>
+    <text x="1286" y="1325" font-size="27" font-weight="600" fill="#ffc77a" text-anchor="middle">不足</text>
+    <rect x="1340" y="1307" width="361" height="98" rx="48" fill="#30281f" stroke="#ffc77a" stroke-width="2.8"/>
+    <text x="1520" y="1368" font-size="33" font-weight="600" fill="#ffc77a" text-anchor="middle">暂停并说明缺口</text>
+    <path d="M900 1435V1535" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <path d="M900 1487H279V1535" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <path d="M900 1487H1494V1535" fill="none" stroke="#82bfff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <circle cx="900" cy="1487" r="7" fill="#82bfff"/>
+    <rect x="490" y="1463" width="140" height="44" rx="10" fill="#081528"/>
+    <text x="560" y="1495" font-size="27" font-weight="600" fill="#82bfff" text-anchor="middle">按需派发</text>
+    <rect x="1148" y="1463" width="140" height="44" rx="10" fill="#081528"/>
+    <text x="1218" y="1495" font-size="27" font-weight="600" fill="#82bfff" text-anchor="middle">独立分支</text>
+    <g data-topic="6.1">
+    <rect x="71" y="1542" width="416" height="350" rx="23" fill="#0e2035" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="279" y="1607" font-size="36" font-weight="700" fill="#82bfff" text-anchor="middle">业务工具与工作流</text>
+    <path d="M94 1641h370" fill="none" stroke="#273f5b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="279" y="1694" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">按授权范围取数</text>
+    <path d="M279 1714v34" fill="none" stroke="#82bfff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <text x="279" y="1793" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">跨源汇总与核验</text>
+    <text x="279" y="1855" font-size="29" font-weight="400" fill="#c6d8eb" text-anchor="middle">结果 · 来源 · 错误</text>
+    </g>
+    <g data-topic="3.2">
+    <rect x="570" y="1542" width="660" height="350" rx="23" fill="#0e2035" stroke="#b7a2ff" stroke-width="2.8"/>
+    <text x="900" y="1607" font-size="36" font-weight="700" fill="#b7a2ff" text-anchor="middle">隔离沙箱  W7 / I2</text>
+    <path d="M593 1641h614" fill="none" stroke="#273f5b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="900" y="1694" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">原件 S2-v3 → 本地可写副本</text>
+    <path d="M900 1714v34" fill="none" stroke="#b7a2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-V)"/>
+    <text x="900" y="1793" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">命令 C9 读取完整数据</text>
+    <text x="900" y="1855" font-size="29" font-weight="400" fill="#c6d8eb" text-anchor="middle">候选文件 · 退出状态</text>
+    </g>
+    <g data-topic="3.3">
+    <rect x="1286" y="1542" width="416" height="350" rx="23" fill="#0e2035" stroke="#82bfff" stroke-width="2.8"/>
+    <text x="1494" y="1607" font-size="36" font-weight="700" fill="#82bfff" text-anchor="middle">子智能体</text>
+    <path d="M1309 1641h370" fill="none" stroke="#273f5b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="1494" y="1694" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">委派目标与权限</text>
+    <path d="M1494 1714v34" fill="none" stroke="#82bfff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-B)"/>
+    <text x="1494" y="1793" font-size="31" font-weight="500" fill="#f0f7ff" text-anchor="middle">并行执行 · 独立预算</text>
+    <text x="1494" y="1855" font-size="29" font-weight="400" fill="#c6d8eb" text-anchor="middle">合并结果 · 保留失败</text>
+    </g>
+    <path d="M279 1893V1951H900" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1494 1893V1951H900" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M900 1893V1999" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-T)"/>
+    <circle cx="900" cy="1951" r="7" fill="#50e7d3"/>
+    <rect x="433.5" y="1927" width="221" height="44" rx="10" fill="#081528"/>
+    <text x="544" y="1959" font-size="27" font-weight="600" fill="#50e7d3" text-anchor="middle">按调用标识归并</text>
+    <g data-topic="3.1">
+    <rect x="71" y="2005" width="1630" height="146" rx="18" fill="#0c333d" stroke="#50e7d3" stroke-width="2.8"/>
+    <text x="302" y="2070" font-size="36" font-weight="700" fill="#50e7d3" text-anchor="middle">持久化任务状态</text>
+    <text x="302" y="2119" font-size="29" font-weight="500" fill="#f0f7ff" text-anchor="middle">事件 · 检查点 · 剩余预算</text>
+    <text x="881" y="2070" font-size="36" font-weight="700" fill="#50e7d3" text-anchor="middle">执行记录</text>
+    <text x="881" y="2119" font-size="29" font-weight="500" fill="#f0f7ff" text-anchor="middle">工作区 · 命令 C9 · 操作 A</text>
+    <text x="1450" y="2070" font-size="36" font-weight="700" fill="#50e7d3" text-anchor="middle">文件与来源版本</text>
+    <text x="1450" y="2119" font-size="29" font-weight="500" fill="#f0f7ff" text-anchor="middle">原件 · 会话临时稿 · 交付版本 V2</text>
+    <path d="M569 2030v94 M1182 2030v94" fill="none" stroke="#50e7d3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <path d="M1703 2079H1750V442H1117V490" fill="none" stroke="#50e7d3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-T)"/>
+    <rect x="1330.5" y="417" width="275" height="44" rx="10" fill="#081528"/>
+    <text x="1468" y="449" font-size="27" font-weight="600" fill="#50e7d3" text-anchor="middle">追加回执与文件引用</text>
+    <!-- 从检查点恢复的独立证据 -->
+    <path d="M900 2152V2276" fill="none" stroke="#ffc77a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-A)" stroke-dasharray="10 10"/>
+    <path d="M900 2215H318V2276" fill="none" stroke="#ffc77a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-A)" stroke-dasharray="10 10"/>
+    <path d="M900 2215H1455V2276" fill="none" stroke="#ffc77a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-A)" stroke-dasharray="10 10"/>
+    <rect x="510" y="2190" width="140" height="44" rx="10" fill="#081528"/>
+    <text x="580" y="2222" font-size="27" font-weight="600" fill="#ffc77a" text-anchor="middle">故障接管</text>
+    <rect x="1113" y="2190" width="194" height="44" rx="10" fill="#081528"/>
+    <text x="1210" y="2222" font-size="27" font-weight="600" fill="#ffc77a" text-anchor="middle">沿原标识核验</text>
+    <g data-topic="5.1">
+    <rect x="72" y="2283" width="492" height="210" rx="18" fill="#0e2035" stroke="#ffc77a" stroke-width="2.8"/>
+    <text x="318" y="2345" font-size="36" font-weight="700" fill="#ffc77a" text-anchor="middle">命令断流</text>
+    <text x="318" y="2404" font-size="30" font-weight="500" fill="#f0f7ff" text-anchor="middle">确认 I2 与 C9 仍匹配</text>
+    <text x="318" y="2454" font-size="30" font-weight="500" fill="#c6d8eb" text-anchor="middle">续接进程或补收输出</text>
+    </g>
+    <g data-topic="6.2">
+    <rect x="654" y="2283" width="492" height="210" rx="18" fill="#0e2035" stroke="#ffc77a" stroke-width="2.8"/>
+    <text x="900" y="2345" font-size="36" font-weight="700" fill="#ffc77a" text-anchor="middle">工作区已回收</text>
+    <text x="900" y="2404" font-size="30" font-weight="500" fill="#f0f7ff" text-anchor="middle">定位独立保存的 V2</text>
+    <text x="900" y="2454" font-size="30" font-weight="500" fill="#c6d8eb" text-anchor="middle">复核权限后回读文件</text>
+    </g>
+    <g data-topic="8.4">
+    <rect x="1209" y="2283" width="492" height="210" rx="18" fill="#0e2035" stroke="#ffc77a" stroke-width="2.8"/>
+    <text x="1455" y="2345" font-size="36" font-weight="700" fill="#ffc77a" text-anchor="middle">投递响应丢失</text>
+    <text x="1455" y="2404" font-size="30" font-weight="500" fill="#f0f7ff" text-anchor="middle">只查询原操作 A</text>
+    <text x="1455" y="2454" font-size="30" font-weight="500" fill="#c6d8eb" text-anchor="middle">缺少受理回执则保留未知</text>
+    </g>
+    <g class="standalone-footer">
+    <path d="M72 2530H1728" fill="none" stroke="#273f5b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="73" y="2576" font-size="26" font-weight="600" fill="#82bfff" text-anchor="start">1.1  /  系统总览</text>
+    <text class="caption" x="1726" y="2576" font-size="26" font-weight="500" fill="#c6d8eb" text-anchor="end">示例任务 T　·　S2-v3 → W7 / I2 → C9 → V2 → A</text>
+    </g>
+    </g>
+</svg>

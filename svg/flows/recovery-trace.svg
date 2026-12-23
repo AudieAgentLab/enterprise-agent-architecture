@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1176" viewBox="0 0 1600 1176" role="img" aria-labelledby="recovery-trace-title recovery-trace-desc">
+  <title id="recovery-trace-title">8.4　一份报告，两次中断</title>
+  <desc id="recovery-trace-desc">同一份报告两次失去回执。跟随原命令后恢复预算从二减一。接收端写入后再丢失响应。两条路径都有一条接收记录，有查询能力才能确认，无查询能力保留未知。</desc>
+  <defs>
+    <marker id="recovery-trace-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="recovery-trace-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="recovery-trace-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="recovery-trace-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1176" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　中断发生在执行阶段</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">report-42　·　初始恢复预算 2 次</text>
+    <rect x="24" y="140" width="358" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="203" y="192" font-size="29" font-weight="500" fill="#80bfff">事件 01–02</text>
+    <text x="203" y="236" font-size="32" font-weight="600" fill="#edf6ff">启动原命令</text>
+    <path d="M383 203H593" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-g)"/>
+    <rect x="419.5" y="142" width="135" height="46" rx="9" fill="#081528"/>
+    <text x="487" y="175" font-size="28" font-weight="600" fill="#ffc477">03 断流</text>
+    <rect x="600.5" y="140" width="401" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="801" y="192" font-size="29" font-weight="500" fill="#53e5d0">04–05 · 确认退出</text>
+    <text x="801" y="236" font-size="32" font-weight="600" fill="#edf6ff">沿原命令续接</text>
+    <path d="M1003 203H1204" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-t)"/>
+    <rect x="1002.5" y="141" width="199" height="46" rx="9" fill="#081528"/>
+    <text x="1102" y="174" font-size="28" font-weight="600" fill="#53e5d0">预算 2 → 1</text>
+    <rect x="1213" y="140" width="360" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1393" y="192" font-size="29" font-weight="500" fill="#53e5d0">06–08 · 两份候选</text>
+    <text x="1393" y="236" font-size="32" font-weight="600" fill="#edf6ff">核验后选择 V2</text>
+    <path d="M22 341H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="399" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　中断发生在接收端写入之后</text>
+    <text x="1572" y="399" fill="#abc5e0" text-anchor="end" font-size="28">同一版本与目标　·　只改变查询能力</text>
+    <rect x="25" y="481" width="356" height="126" rx="16" fill="#102c49" stroke="#80bfff" stroke-width="2.5"/>
+    <text x="203" y="533" font-size="29" font-weight="500" fill="#80bfff">09 · 登记投递</text>
+    <text x="203" y="577" font-size="32" font-weight="600" fill="#edf6ff">提交 V2</text>
+    <path d="M383 544H590" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-b)"/>
+    <rect x="597.5" y="481" width="405" height="126" rx="16" fill="#252447" stroke="#bba1ff" stroke-width="2.5"/>
+    <text x="800" y="533" font-size="29" font-weight="500" fill="#bba1ff">实验独立观测</text>
+    <text x="800" y="577" font-size="32" font-weight="600" fill="#edf6ff">接收端写入 1 次</text>
+    <path d="M1004 544H1177" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-g)"/>
+    <rect x="1007.5" y="482" width="165" height="46" rx="9" fill="#081528"/>
+    <text x="1090" y="515" font-size="28" font-weight="600" fill="#ffc477">10 丢回执</text>
+    <path d="M1379 452 l195.5 92 -195.5 92 -195.5 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="1379" y="555" font-size="32" font-weight="600" fill="#edf6ff">能查询？</text>
+    <path d="M1379 679V753" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-t)"/>
+    <rect x="1416" y="694" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="1443" y="727" font-size="28" font-weight="600" fill="#53e5d0">能</text>
+    <rect x="1183.5" y="761" width="391" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1379" y="813" font-size="29" font-weight="500" fill="#53e5d0">预算 1 → 0</text>
+    <text x="1379" y="857" font-size="32" font-weight="600" fill="#edf6ff">仅查原操作</text>
+    <path d="M1181 824H1015" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-t)"/>
+    <rect x="594" y="761" width="412" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="800" y="813" font-size="29" font-weight="500" fill="#53e5d0">reconciled</text>
+    <text x="800" y="857" font-size="32" font-weight="600" fill="#edf6ff">11 · 确认受理</text>
+    <path d="M1379 637V679H208V752" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#recovery-trace-g)" stroke-dasharray="11 8"/>
+    <rect x="299.5" y="655" width="379" height="46" rx="9" fill="#081528"/>
+    <text x="489" y="688" font-size="28" font-weight="600" fill="#ffc477">无查询能力 · 预算仍为 1</text>
+    <rect x="22.5" y="761" width="371" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="208" y="813" font-size="29" font-weight="500" fill="#ffc477">unknown</text>
+    <text x="208" y="857" font-size="32" font-weight="600" fill="#edf6ff">停在第 10 条</text>
+    <path d="M38 950H1562" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="800" y="1024" font-size="34" font-weight="600" fill="#edf6ff">两条路径的接收端写入次数都为 1，调用方可以报告的结果却不同。</text>
+    <text x="800" y="1102" font-size="29" font-weight="400" fill="#abc5e0">只有查询获得匹配回执后才能确认受理。缺少查询能力时，不能用实验观察值代替回执。</text>
+  </g>
+</svg>

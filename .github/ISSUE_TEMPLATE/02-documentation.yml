@@ -1,0 +1,33 @@
+name: "文档与架构图更正"
+description: "指出手册、架构图、示例说明或链接中的具体偏差"
+title: "[图文] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用章节号或节点名称定位，便于在不同版式之间核对。
+        **这里的内容会公开。** 请用合成数据替换现场样本，省略账号、密钥、内部地址和个人路径。请勿上传原始日志、未脱敏截图或可利用的漏洞细节。
+  - type: input
+    id: location
+    attributes:
+      label: "具体位置"
+      description: "给出文件、章节、图中节点或失效链接。"
+      placeholder: "手册 5.3，租约过期到接管之间的箭头"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "哪里会产生误解"
+      description: "引用必要的短句或描述图中的连线，说明在哪个条件下不成立。"
+      placeholder: "旧执行者仍在运行时，读者可能把租约到期理解为进程已终止。"
+    validations:
+      required: true
+  - type: textarea
+    id: revision
+    attributes:
+      label: "建议改法或依据"
+      description: "可以给出替换文字、反例，或指向能验证结论的示例。"
+      placeholder: "标明存储端拒绝旧代次写入的时点，并说明进程仍可能返回结果。"
+    validations:
+      required: true

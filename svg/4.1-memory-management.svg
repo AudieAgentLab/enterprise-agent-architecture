@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1800" height="2360" viewBox="0 0 1800 2360"><title id="title">记忆管理与跨会话检索</title><desc id="desc">按显式请求读写个人记忆，区分事务提交、检索可见性与使用授权。</desc>
+<defs><style>text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}.m{font-family:Consolas,"SFMono-Regular","Liberation Mono",monospace}</style><linearGradient id="bg" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#0C2136"/><stop offset=".47" stop-color="#071321"/><stop offset="1" stop-color="#090F20"/></linearGradient><linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#133B50"/><stop offset="1" stop-color="#101B34"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#112942"/><stop offset="1" stop-color="#0D1C31"/></linearGradient><linearGradient id="orch"><stop stop-color="#171F3B"/><stop offset="1" stop-color="#121A32"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#628BAD" opacity=".20"/></pattern><radialGradient id="aura"><stop stop-color="#0F747F" stop-opacity=".42"/><stop offset="1" stop-color="#0A243A" stop-opacity="0"/></radialGradient>
+<marker id="a" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#78B7FF"/></marker>
+<marker id="b" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#53E8DA"/></marker>
+<marker id="p" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#B39BFF"/></marker>
+<marker id="k" markerWidth="15" markerHeight="15" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10L2 5Z" fill="#FFC677"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#bg)" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1800" height="2360" rx="0" fill="url(#dots)" stroke="none" stroke-width="1"/>
+<rect x="1080" y="-50" width="750" height="400" rx="0" fill="url(#aura)" stroke="none" stroke-width="1"/>
+<text x="71" y="56" font-size="21" fill="#78B7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="2.8">企业级 AI Agent 工程实践　/　架构图解</text>
+<text x="65" y="147" font-size="67" fill="#EFF7FF" font-weight="700" text-anchor="start">记忆管理与跨会话检索</text>
+<text x="72" y="209" font-size="26" fill="#C8D9EA" font-weight="400" text-anchor="start">按显式请求读写个人记忆，区分事务提交、检索可见性与使用授权。</text>
+<g transform="translate(1420 132) scale(1)">
+<path d="M-85 -60h-35l-38 -26H-196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -60h35l38 -26H196" fill="none" stroke="#284765" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="-86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 -30h-35l-38 -13H-163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 -30h35l38 -13H163" fill="none" stroke="#356782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="-43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 0h-35l-38 0H-196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="0" r="3.5" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M85 0h35l38 0H196" fill="none" stroke="#477A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="0" r="3.5" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M-85 30h-35l-38 13H-163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 30h35l38 13H163" fill="none" stroke="#34536D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="163" cy="43" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M-85 60h-35l-38 26H-196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<path d="M85 60h35l38 26H196" fill="none" stroke="#213E5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="196" cy="86" r="3.5" fill="#547591" stroke="none" stroke-width="1.5"/>
+<g transform="translate(0 26) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#B39BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 13) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="#10233B" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(0 0) scale(1)">
+<path d="M-97 -40L0 -89L97 -40V41L0 90L-97 41Z" fill="url(#slab)" stroke="#78B7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-77 -31L0 -70L77 -31V31L0 70L-77 31Z" fill="none" stroke="#3E6983" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(-37 -37) scale(1.85)">
+<path d="M5 10C5 1 35 1 35 10S5 19 5 10V30C5 39 35 39 35 30V10M5 20C5 29 35 29 35 20" fill="none" stroke="#78B7FF" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="1728" y="40" font-size="19" fill="#78B7FF" font-weight="500" text-anchor="end" class="m" letter-spacing="1.5">4.1  /  图解</text>
+<path d="M70 254L1730 254" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="316" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">01</text>
+<path d="M115 293L115 319" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="316" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">记忆的作用域</text>
+<text x="355" y="315" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">范围</text>
+<text x="1728" y="315" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">访问边界  /  用户 × 空间 × 已授权记忆库</text>
+<rect x="70" y="348" width="1660" height="184" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="394" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">短期上下文</text>
+<text x="99" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">请求、工具回执与附件引用</text>
+<text x="99" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按输入预算构造模型视图</text>
+<path d="M485 371L485 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="514" y="394" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">跨会话记忆</text>
+<text x="514" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">显式保存的偏好、事实与约束</text>
+<text x="514" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按条目维护来源、关系与版本</text>
+<path d="M900 371L900 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="929" y="394" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">个人指令</text>
+<text x="929" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">独立维护的行为设置</text>
+<text x="929" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">与检索到的条目分开管理</text>
+<path d="M1315 371L1315 509" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1344" y="394" font-size="26" fill="#FFC677" font-weight="700" text-anchor="start">组织知识</text>
+<text x="1344" y="439" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">规章、文档与生效版本</text>
+<text x="1344" y="477" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按知识库受众与绑定授权</text>
+<text x="70" y="598" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">02</text>
+<path d="M115 575L115 601" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="598" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">显式保存与异步提交</text>
+<text x="449.5" y="597" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">写入路径</text>
+<text x="1728" y="597" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">快速返回受理状态，按操作标识核对最终结果</text>
+<rect x="70" y="632" width="1660" height="388" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="110" y="655" width="284" height="50" rx="8" fill="#123456" stroke="none" stroke-width="1"/>
+<text x="252" y="687.82" font-size="23" fill="#78B7FF" font-weight="600" text-anchor="middle">请求端</text>
+<path d="M252 706L252 997" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="538" y="655" width="284" height="50" rx="8" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="680" y="687.82" font-size="23" fill="#53E8DA" font-weight="600" text-anchor="middle">记忆服务</text>
+<path d="M680 706L680 997" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="974" y="655" width="284" height="50" rx="8" fill="#272549" stroke="none" stroke-width="1"/>
+<text x="1116" y="687.82" font-size="23" fill="#B39BFF" font-weight="600" text-anchor="middle">异步执行器</text>
+<path d="M1116 706L1116 997" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<rect x="1404" y="655" width="284" height="50" rx="8" fill="#362B24" stroke="none" stroke-width="1"/>
+<text x="1546" y="687.82" font-size="23" fill="#FFC677" font-weight="600" text-anchor="middle">事务存储</text>
+<path d="M1546 706L1546 997" fill="none" stroke="#47647C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 9"/>
+<path d="M252 757L680 757" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="466" y="745" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">保存条目与来源</text>
+<circle cx="252" cy="757" r="4" fill="#78B7FF" stroke="none" stroke-width="1.5"/>
+<path d="M680 811L1546 811" fill="none" stroke="#B39BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p)"/>
+<text x="1113" y="799" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">登记操作、目标库、授权代次与预期版本</text>
+<circle cx="680" cy="811" r="4" fill="#B39BFF" stroke="none" stroke-width="1.5"/>
+<path d="M680 862L252 862" fill="none" stroke="#FFC677" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#k)" stroke-dasharray="8 7"/>
+<text x="466" y="850" font-size="22" fill="#FFC677" font-weight="500" text-anchor="middle">登记成功 → ACCEPTED</text>
+<circle cx="680" cy="862" r="4" fill="#FFC677" stroke="none" stroke-width="1.5"/>
+<path d="M1116 911L1546 911" fill="none" stroke="#B39BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p)"/>
+<text x="1331" y="899" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">锁定操作，复核版本与权限</text>
+<circle cx="1116" cy="911" r="4" fill="#B39BFF" stroke="none" stroke-width="1.5"/>
+<path d="M1546 965L1116 965" fill="none" stroke="#53E8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="8 7"/>
+<text x="1331" y="953" font-size="22" fill="#EFF7FF" font-weight="500" text-anchor="middle">提交正文与索引待办 → SAVED</text>
+<circle cx="1546" cy="965" r="4" fill="#53E8DA" stroke="none" stroke-width="1.5"/>
+<rect x="70" y="1036" width="1660" height="67" rx="12" fill="#0F3B3C" stroke="none" stroke-width="1"/>
+<text x="98" y="1079" font-size="23" fill="#53E8DA" font-weight="650" text-anchor="start">提交边界</text>
+<text x="304" y="1079" font-size="23" fill="#EFF7FF" font-weight="400" text-anchor="start">正文、关系、变更记录、索引同步待办和成功状态同事务提交。检索索引可稍后更新。</text>
+<text x="70" y="1171" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">03</text>
+<path d="M115 1148L115 1174" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1171" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">跨会话召回与依据核对</text>
+<text x="481" y="1170" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">读取路径</text>
+<text x="1728" y="1170" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">启用工具后，仍由明确的检索请求触发读取</text>
+<rect x="70" y="1202" width="370" height="111" rx="12" fill="#123456" stroke="#78B7FF" stroke-width="1.8"/>
+<text x="255" y="1253.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">解析目标</text>
+<text x="255" y="1289.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">指定范围与检索意图</text>
+<rect x="500" y="1202" width="370" height="111" rx="12" fill="#272549" stroke="#B39BFF" stroke-width="1.8"/>
+<text x="685" y="1253.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">限定可读库</text>
+<text x="685" y="1289.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">核对归属与访问状态</text>
+<path d="M444 1257.5L493 1257.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="930" y="1202" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1115" y="1253.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">检索候选</text>
+<text x="1115" y="1289.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">目录或已启用的语义索引</text>
+<path d="M874 1257.5L923 1257.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1360" y="1202" width="370" height="111" rx="12" fill="#0F3B3C" stroke="#53E8DA" stroke-width="1.8"/>
+<text x="1545" y="1253.5" font-size="26" fill="#EFF7FF" font-weight="700" text-anchor="middle">回读有效条目</text>
+<text x="1545" y="1289.5" font-size="22" fill="#C8D9EA" font-weight="400" text-anchor="middle">核对原文、版本与例外</text>
+<path d="M1304 1257.5L1353 1257.5" fill="none" stroke="#78B7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="70" y="1340" width="1660" height="169" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="1386" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">命中</text>
+<text x="99" y="1431" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留来源与适用条件，区分否定和例外</text>
+<text x="99" y="1469" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">按需提供条目，不扩大工具权限</text>
+<path d="M623.3333333333334 1363L623.3333333333334 1486" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="1386" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">部分命中</text>
+<text x="652.3333333333334" y="1431" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">标明已覆盖的库与未读范围</text>
+<text x="652.3333333333334" y="1469" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">局部未命中不能推断全部缺失</text>
+<path d="M1176.6666666666667 1363L1176.6666666666667 1486" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="1386" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">权限发生变化</text>
+<text x="1205.6666666666667" y="1431" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">停止读取失效来源</text>
+<text x="1205.6666666666667" y="1469" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">历史引用不能恢复已撤销的访问权</text>
+<text x="70" y="1572" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">04</text>
+<path d="M115 1549L115 1575" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="1572" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">纠正、遗忘与并发控制</text>
+<text x="481" y="1571" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">条目变更</text>
+<text x="1728" y="1571" font-size="21" fill="#9EB5CE" font-weight="400" text-anchor="end">编辑与删除先读取原条目</text>
+<rect x="70" y="1605" width="1660" height="395" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<rect x="71" y="1606" width="1658" height="58" rx="12" fill="#152E46" stroke="none" stroke-width="1"/>
+<text x="92" y="1644" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">操作</text>
+<text x="92" y="1706.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">修订偏好</text>
+<path d="M92 1732L1708 1732" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1773.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">部分遗忘</text>
+<path d="M92 1799L1708 1799" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1840.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">异步写入遇撤权</text>
+<path d="M92 1866L1708 1866" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1907.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">未收到最终状态</text>
+<path d="M92 1933L1708 1933" fill="none" stroke="#29435F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="1974.5" font-size="23" fill="#EFF7FF" font-weight="600" text-anchor="start">关闭功能</text>
+<path d="M363 1615L363 1984" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="385" y="1644" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">写入前的依据</text>
+<text x="385" y="1706.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">原条目版本、明确的修订范围</text>
+<text x="385" y="1773.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">确认目标事实和保留内容</text>
+<text x="385" y="1840.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">重新检查主体、偏好版本与库授权</text>
+<text x="385" y="1907.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">操作标识与原提交主体</text>
+<text x="385" y="1974.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">工具注册状态与访问配置</text>
+<path d="M967 1615L967 1984" fill="none" stroke="#29435F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="989" y="1644" font-size="21" fill="#9EB5CE" font-weight="600" text-anchor="start">处理结果</text>
+<text x="989" y="1706.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">保留未涉及的条件，更新对应条目与索引待办</text>
+<text x="989" y="1773.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">仅移除指定内容，保留其他有效事实</text>
+<text x="989" y="1840.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">拒绝过期写入，记录具体失败原因</text>
+<text x="989" y="1907.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">查询原操作，避免再次提交同一条目</text>
+<text x="989" y="1974.5" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">停止提供记忆工具，独立管理已存数据</text>
+<text x="70" y="2092" font-size="23" fill="#53E8DA" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">05</text>
+<path d="M115 2069L115 2095" fill="none" stroke="#41617E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="2092" font-size="31" fill="#EFF7FF" font-weight="700" text-anchor="start">一致性验证</text>
+<text x="323.5" y="2091" font-size="19" fill="#9EB5CE" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">验证方法</text>
+<rect x="70" y="2123" width="1660" height="168" rx="16" fill="#0E1F34" stroke="#29435F" stroke-width="1.8"/>
+<text x="99" y="2169" font-size="26" fill="#78B7FF" font-weight="700" text-anchor="start">写入可见性</text>
+<text x="99" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">受理后查询同一操作</text>
+<text x="99" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">核对最终条目标识和版本</text>
+<path d="M623.3333333333334 2146L623.3333333333334 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="652.3333333333334" y="2169" font-size="26" fill="#53E8DA" font-weight="700" text-anchor="start">跨空间隔离</text>
+<text x="652.3333333333334" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">同一用户切换空间</text>
+<text x="652.3333333333334" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">原空间条目不得跨域出现</text>
+<path d="M1176.6666666666667 2146L1176.6666666666667 2268" fill="none" stroke="#29435F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1205.6666666666667" y="2169" font-size="26" fill="#B39BFF" font-weight="700" text-anchor="start">过期更新</text>
+<text x="1205.6666666666667" y="2214" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">并发修订同一条目</text>
+<text x="1205.6666666666667" y="2252" font-size="23" fill="#C8D9EA" font-weight="400" text-anchor="start">旧版本不得覆盖较新的结果</text>
+<g class="standalone-footer">
+<path d="M70 2310L1730 2310" fill="none" stroke="#29435F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="2346" font-size="20" fill="#78B7FF" font-weight="500" text-anchor="start" class="m" letter-spacing="1.2">4.1  /  工程实践</text>
+<text x="1728" y="2346" font-size="20" fill="#9EB5CE" font-weight="500" text-anchor="end">关联专题    /    2.1 历史窗口   ·   4.2 显式调用   ·   4.3 知识检索</text>
+</g>
+</svg>

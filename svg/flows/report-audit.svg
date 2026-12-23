@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" viewBox="0 0 1600 1170" role="img" aria-labelledby="report-audit-title report-audit-desc">
+  <title id="report-audit-title">6.3　从首稿错误到可核验的交付</title>
+  <desc id="report-audit-desc">对比独立期望与同名两个文件。首稿将空值写为零，合计相同但有效行数不同。修订后再次回读，缺行则不能选定版本。</desc>
+  <defs>
+    <marker id="report-audit-b" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#80bfff"/></marker>
+    <marker id="report-audit-t" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#53e5d0"/></marker>
+    <marker id="report-audit-g" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#ffc477"/></marker>
+    <marker id="report-audit-p" viewBox="0 0 12 12" markerWidth="6" markerHeight="6" refX="10" refY="6" orient="auto"><path d="M1 1 11 6 1 11 3 6Z" fill="#bba1ff"/></marker>
+  </defs>
+  <rect width="1600" height="1170" rx="26" fill="#081528"/>
+  <g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <path d="M22 2H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="60" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">01　两份 report.csv 的合计都等于 5</text>
+    <text x="1572" y="60" fill="#abc5e0" text-anchor="end" font-size="28">同一份合成数据 · 按实体匹配</text>
+    <rect x="26" y="116" width="476" height="392" rx="18" fill="#10253c"/>
+    <rect x="26" y="116" width="476" height="6" rx="2" fill="#80bfff"/>
+    <text x="264" y="182" font-size="36" font-weight="600" fill="#80bfff">独立参照</text>
+    <path d="M63 209h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="127" y="254" font-size="30" font-weight="600" fill="#abc5e0">X 时长</text>
+    <text x="341" y="254" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M63 278h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="127" y="323" font-size="30" font-weight="600" fill="#abc5e0">Y 时长</text>
+    <text x="341" y="323" font-size="32" font-weight="600" fill="#80bfff">缺失</text>
+    <path d="M63 347h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="127" y="392" font-size="30" font-weight="600" fill="#abc5e0">合计</text>
+    <text x="341" y="392" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M63 416h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="127" y="461" font-size="30" font-weight="600" fill="#abc5e0">均值</text>
+    <text x="341" y="461" font-size="32" font-weight="600" fill="#80bfff">5 ÷ 1 = 5</text>
+    <rect x="562" y="116" width="476" height="392" rx="18" fill="#10253c"/>
+    <rect x="562" y="116" width="476" height="6" rx="2" fill="#ffc477"/>
+    <text x="800" y="182" font-size="36" font-weight="600" fill="#ffc477">首稿 V1</text>
+    <path d="M599 209h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="663" y="254" font-size="30" font-weight="600" fill="#abc5e0">X 时长</text>
+    <text x="877" y="254" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M599 278h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="663" y="323" font-size="30" font-weight="600" fill="#abc5e0">Y 时长</text>
+    <text x="877" y="323" font-size="32" font-weight="600" fill="#ffc477">0</text>
+    <path d="M599 347h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="663" y="392" font-size="30" font-weight="600" fill="#abc5e0">合计</text>
+    <text x="877" y="392" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M599 416h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="663" y="461" font-size="30" font-weight="600" fill="#abc5e0">均值</text>
+    <text x="877" y="461" font-size="32" font-weight="600" fill="#ffc477">5 ÷ 2 = 2.5</text>
+    <rect x="1098" y="116" width="476" height="392" rx="18" fill="#10253c"/>
+    <rect x="1098" y="116" width="476" height="6" rx="2" fill="#53e5d0"/>
+    <text x="1336" y="182" font-size="36" font-weight="600" fill="#53e5d0">修订 V2</text>
+    <path d="M1135 209h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="1199" y="254" font-size="30" font-weight="600" fill="#abc5e0">X 时长</text>
+    <text x="1413" y="254" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M1135 278h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="1199" y="323" font-size="30" font-weight="600" fill="#abc5e0">Y 时长</text>
+    <text x="1413" y="323" font-size="32" font-weight="600" fill="#53e5d0">空单元格</text>
+    <path d="M1135 347h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="1199" y="392" font-size="30" font-weight="600" fill="#abc5e0">合计</text>
+    <text x="1413" y="392" font-size="32" font-weight="600" fill="#edf6ff">5</text>
+    <path d="M1135 416h402" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="1199" y="461" font-size="30" font-weight="600" fill="#abc5e0">均值</text>
+    <text x="1413" y="461" font-size="32" font-weight="600" fill="#53e5d0">5 ÷ 1 = 5</text>
+    <path d="M22 566H1578" stroke="#33516e" fill="none" stroke-width="3" />
+    <text x="26" y="624" fill="#53e5d0" font-weight="700" text-anchor="start" font-size="35">02　按版本重开文件，校验行集与字段</text>
+    <text x="1572" y="624" fill="#abc5e0" text-anchor="end" font-size="28">均值只统计有观测值的实体</text>
+    <rect x="25" y="729" width="374" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="212" y="781" font-size="29" font-weight="500" fill="#ffc477">V1 回读发现偏差</text>
+    <text x="212" y="825" font-size="32" font-weight="600" fill="#edf6ff">定位 Y.duration</text>
+    <path d="M400 792H590" fill="none" stroke="#80bfff" stroke-width="4" stroke-linejoin="round" marker-end="url(#report-audit-b)"/>
+    <rect x="453" y="728" width="84" height="46" rx="9" fill="#081528"/>
+    <text x="495" y="761" font-size="28" font-weight="600" fill="#80bfff">修订</text>
+    <path d="M807 700 l210 92 -210 92 -210 -92Z" fill="#0b363c" stroke="#53e5d0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="807" y="803" font-size="32" font-weight="600" fill="#edf6ff">V2 行集完整？</text>
+    <path d="M1019 792H1187" fill="none" stroke="#53e5d0" stroke-width="4" stroke-linejoin="round" marker-end="url(#report-audit-t)"/>
+    <rect x="1075" y="726" width="54" height="46" rx="9" fill="#081528"/>
+    <text x="1102" y="759" font-size="28" font-weight="600" fill="#53e5d0">是</text>
+    <rect x="1196" y="729" width="376" height="126" rx="16" fill="#0b363c" stroke="#53e5d0" stroke-width="2.5"/>
+    <text x="1384" y="781" font-size="29" font-weight="500" fill="#53e5d0">逐字段复核通过</text>
+    <text x="1384" y="825" font-size="32" font-weight="600" fill="#edf6ff">选定 V2</text>
+    <path d="M807 885V971" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#report-audit-g)"/>
+    <rect x="850" y="911" width="204" height="46" rx="9" fill="#081528"/>
+    <text x="952" y="944" font-size="28" font-weight="600" fill="#ffc477">否，末行丢失</text>
+    <rect x="593" y="979" width="428" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="807" y="1031" font-size="29" font-weight="500" fill="#ffc477">damaged</text>
+    <text x="807" y="1075" font-size="32" font-weight="600" fill="#edf6ff">返回复核</text>
+    <path d="M1023 1042H1187" fill="none" stroke="#ffc477" stroke-width="4" stroke-linejoin="round" marker-end="url(#report-audit-g)"/>
+    <rect x="1196" y="979" width="376" height="126" rx="16" fill="#382b20" stroke="#ffc477" stroke-width="2.5"/>
+    <text x="1384" y="1031" font-size="29" font-weight="500" fill="#ffc477">接收端写入 0 次</text>
+    <text x="1384" y="1075" font-size="32" font-weight="600" fill="#edf6ff">未创建投递意图</text>
+  </g>
+</svg>

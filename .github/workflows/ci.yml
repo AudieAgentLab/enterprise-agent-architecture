@@ -1,0 +1,47 @@
+name: 工程验证
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  experiments:
+    name: 示例与基准实验
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v
+      - run: python -m benchmarks --check
+
+  guide:
+    name: 手册构建与交叉引用检查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: sudo apt-get install -y fonts-noto-cjk fonts-liberation
+      - run: python tools/check_guides.py
+      - run: python tools/guide.py
+      - run: python tools/check_guides.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: illustrated-guide
+          path: enterprise-ai-agent.pdf
+          if-no-files-found: error
+          retention-days: 7
