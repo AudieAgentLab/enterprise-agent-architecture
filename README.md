@@ -1,18 +1,24 @@
 # 企业级 AI Agent 架构与工程实践
 
-**Enterprise AI Agent Engineering**
+**Enterprise AI Agent Engineering**　·　[工程验证](https://github.com/AudieAgentLab/enterprise-agent-architecture/actions/workflows/ci.yml)　·　[MIT](./LICENSE)
 
 本项目分享企业级 AI Agent 在共享云端环境中的参考架构与工程实践。围绕长任务的执行过程，讨论模型推理、工具调用、隔离计算与持久化状态如何协同，以及多租户环境中的权限治理、资源调度与可靠交付。
 
-**贯穿全程的设计选择是让任务进度独立于模型窗口和沙箱寿命。** 例如，将表格正文换成带版本的引用可以缩短输入。把原件和已核验的产物保存在工作区之外，平台才能在释放算力后继续复核。由此增加的回读、授权与存储开销，也要计入整项任务的成本。
+**[35 页中文手册](./enterprise-ai-agent.pdf)**　·　[28 张架构与流程图](./docs/atlas.md)　·　[21 个示例与实验](./examples/README.md)　·　[5 组基准实验](./docs/benchmarks.md)
 
-[阅读工程实践手册（PDF）](./enterprise-ai-agent.pdf) · [架构导读](./docs/architecture.md#从开源组件到企业级-agent-系统) · [分章图集](./docs/atlas.md) · [实验目录](./examples/README.md) · [技术讨论](./docs/discussions.md)
+## 系统架构
 
-![企业级 AI Agent 系统架构。任务按组织与空间授权，模型按需读取来源，运行时调度工具、沙箱与子智能体。回执进入任务记录与后续推理。](./svg/1.1-runtime-overview.svg)
+**任务进度独立于模型窗口和沙箱寿命。** 历史收缩后，平台按版本回读原件。执行节点切换时，先查原命令是否仍在运行，再决定续接进程还是从已核验的中间文件继续。外部投递超时后，按原操作标识查回执，结果未知时不自动重发。
+
+[架构导读](./docs/architecture.md#从开源组件到企业级-agent-系统) · [放大总图](./svg/1.1-runtime-overview.svg) · [决策与执行闭环](./svg/1.2-runtime-coordination.svg) · [技术讨论](./docs/discussions.md)
+
+[![企业级 AI Agent 系统架构。任务按组织与空间授权，模型按需读取来源，运行时调度工具、沙箱与子智能体。回执进入任务记录与后续推理。](./svg/1.1-runtime-overview.svg)](./svg/1.1-runtime-overview.svg)
 
 ## 架构与专题
 
 **Agent Harness** 组织模型可见的目标、证据、工具与反馈。**Agent Runtime** 依据当前权限和预算派发操作、分配资源并处理接管。两者通过调用记录衔接，文件服务与接收端分别提供版本和受理凭据。具体分工与适用条件见[架构决策索引](./docs/decisions.md)。
+
+以一份反复核对的表格为例。将正文换成带版本的引用可以缩短输入。如果引用只指向沙箱里的临时路径，回收实例就会切断后续推理对原件的访问。把原件和已核验的产物保存在工作区之外，平台才能在释放算力后继续复核。由此增加的回读、授权与存储开销，也要计入整项任务的成本。
 
 | 章节 | 核心取舍 | 设计与实现 |
 | --- | --- | --- |
